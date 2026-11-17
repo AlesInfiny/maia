@@ -30,7 +30,7 @@ AlesInfiny Maia OSS Edition では、認証機能の実装を [OpenID Connect :m
 OpenID Connect は、 OAuth 2.0 に基づいた認証プロトコルであり、ユーザーの認証情報を安全にやり取りするための標準を提供します。
 
 <!-- textlint-disable ja-technical-writing/sentence-length -->
-認証機能の実装には、 [Azure AD B2C :material-open-in-new:](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/overview){ target=_blank } などのサードパーティ製の認証プロバイダーや、
+認証機能の実装には、 [Microsoft Entra External ID :material-open-in-new:](https://learn.microsoft.com/ja-jp/entra/external-id/customers/overview-customers-ciam){ target=_blank } などのサードパーティ製の認証プロバイダーや、
 Spring プロジェクトの１つである [Spring Security :material-open-in-new:](https://spring.io/projects/spring-security){ target=_blank } などが候補になります。
 <!-- textlint-enable ja-technical-writing/sentence-length -->
 

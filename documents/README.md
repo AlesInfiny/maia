@@ -59,7 +59,6 @@ documents フォルダー配下のフォルダー、ファイルの配置は以�
 |               |                  | samples               |                                    |                     |                                                 |
 |               |                  | terms                 |                                    |                     |                                                 |
 |               | samples          |                       |                                    |                     | サンプルアプリケーション解説                    |
-|               |                  | azure-ad-b2c          |                                    |                     | Azure AD B2C を利用しているサンプルの解説       |
 |               |                  | downloads             |                                    |                     | サンプルアプリケーションコード置き場( zip 圧縮) |
 |               | stylesheets      |                       |                                    |                     | 既定のスタイルシートの上書き設定                |
 |               | index.md         |                       |                                    |                     | トップページ                                    |
