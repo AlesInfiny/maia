@@ -19,7 +19,9 @@ export default defineConfig({
   workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: 'html',
+  // CI 環境では GitHub Summary 出力用に JSON レポートを出力します。
+  // 環境変数 PLAYWRIGHT_JSON_OUTPUT_FILE を設定している場合、 outputFile より優先されます。
+  reporter: process.env.CI ? [['json', { outputFile: 'test-results.json' }], ['github']] : 'html',
   use: {
     baseURL: 'http://localhost:6173',
     locale: 'ja-JP',
