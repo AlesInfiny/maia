@@ -1,0 +1,76 @@
+---
+name: dressca-consumer E2E
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main, develop, 'release/*']
+    paths:
+      - 'samples/web-csr/dressca-frontend/*'
+      - 'samples/web-csr/dressca-frontend/consumer/**'
+      - 'samples/web-csr/dressca-backend/**'
+      - '.github/workflows/samples-dressca-consumer-e2e.ci.yml'
+      - '.github/workflows/playwright-summary/**'
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: samples/web-csr/dressca-frontend
+
+# consumer と admin の E2E は H2 （ localhost:9092 ）を共有するため、
+# 同一ランナー上で並列実行できません。ワークフローを分けて別のランナーで実行します。
+jobs:
+  e2e:
+    name: Dressca Consumer の E2E テスト
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_JSON_OUTPUT_FILE: ${{ github.workspace }}/consumer-e2e-results.json
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Use Node.js LTS
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: samples/web-csr/dressca-frontend/package-lock.json
+
+      - name: JDK25のセットアップ
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad  # v6.1.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'gradle'
+
+      - name: gradlew に実行権限付与
+        run: chmod +x ../dressca-backend/gradlew
+
+      - name: node パッケージのインストール
+        run: npm ci --ignore-scripts
+
+      - name: Playwright のブラウザーインストール
+        run: npm run test:e2e:prepare:consumer
+
+      - name: E2Eテストの実行
+        id: run-e2e
+        run: npm run test:e2e:consumer
+
+      - name: E2Eテスト結果のGitHub Summary出力
+        if: always()
+        uses: ./.github/workflows/playwright-summary
+        with:
+          report_json: ${{ env.PLAYWRIGHT_JSON_OUTPUT_FILE }}
+          e2e_status: ${{ steps.run-e2e.outcome }}
+
+      - name: E2Eテスト成果物のアップロード
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: consumer-e2e-results
+          path: |
+            samples/web-csr/dressca-frontend/consumer/test-results/
+            ${{ env.PLAYWRIGHT_JSON_OUTPUT_FILE }}
+          if-no-files-found: ignore
+          retention-days: 7
