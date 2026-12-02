@@ -59,7 +59,6 @@ documents フォルダー配下のフォルダー、ファイルの配置は以�
 |               |                  | samples               |                                    |                     |                                                 |
 |               |                  | terms                 |                                    |                     |                                                 |
 |               | samples          |                       |                                    |                     | サンプルアプリケーション解説                    |
-|               |                  | azure-ad-b2c          |                                    |                     | Azure AD B2C を利用しているサンプルの解説       |
 |               |                  | downloads             |                                    |                     | サンプルアプリケーションコード置き場( zip 圧縮) |
 |               | stylesheets      |                       |                                    |                     | 既定のスタイルシートの上書き設定                |
 |               | index.md         |                       |                                    |                     | トップページ                                    |
@@ -336,9 +335,9 @@ description: クライアントサイドレンダリングを行う Web アプ�
 ※スペースを空けないと 1 単語とみなされ、同じ行に詰め込もうとして文章が途切れるので適宜スペースで区切ってください。
 
 - 例:
-    - `title: Azure AD B2C を利用したユーザー認証` の場合
+    - `title: Java アプリケーションの処理方式` の場合
       ![ソーシャルカード失敗例](readme-images/social-card-example-error.png)
-    - `title: Azure AD B2C を 利用した ユーザー認証` の場合
+    - `title: Java アプリケーションの 処理方式` の場合
       ![ソーシャルカード](readme-images/social-card-example.png)
 
 文字が途切れていないか等を適宜確認してください。
