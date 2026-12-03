@@ -34,7 +34,7 @@ description: バッチアプリケーションのテスト方針における 結
 ## 結合テストのテスト対象 {#testing-targets}
 
 前提として、結合テストでは Web API アプリケーションが正常に動作している必要があります。
-[Web API アプリケーションの結合テスト](../../client-side-rendering/test/backend-application/integration-test.md) までが完了していることを確認してください。
+[Web API アプリケーションの結合テスト](../../client-side-rendering/test/backend-application/feature-test.md) までが完了していることを確認してください。
 
 その上で、バッチアプリケーションの結合テストでは、以下の点に留意する必要があります。
 
