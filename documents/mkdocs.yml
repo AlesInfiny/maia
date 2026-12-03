@@ -85,7 +85,7 @@ nav:
               - メタデータテーブルの必要性について: app-architecture/batch-application/batch-application-consideration/without-using-meta-data-table.md
           - バッチアプリケーションのテスト方針:
               - app-architecture/batch-application/batch-application-test-policy/index.md
-              - UT1（機能内結合テスト）: app-architecture/batch-application/batch-application-test-policy/feature-test.md
+              - 結合テスト: app-architecture/batch-application/batch-application-test-policy/integration-test.md
       - アプリケーションセキュリティ編:
           - app-architecture/security/index.md
           - CSRF （クロスサイト・リクエスト・フォージェリ）: app-architecture/security/csrf.md
