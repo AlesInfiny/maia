@@ -296,7 +296,7 @@ BUILD SUCCESSFUL in 2s
 以下、 Dressca アプリケーション (Consumer) のバックエンドアプリケーションに認証機能を適用する手順を示します。
 
 1. [バックエンドアプリケーションの設定](#バックエンドアプリケーションの設定) を参照し、 `web-consumer\src\main\resources\application.properties` を設定、ライブラリを追加します。
-1. `dependencies.gradle`を開きます。
+1. `dependencies.gradle` を開きます。
 1. 以下のように OSS ライブラリの依存関係を記入します（以下の例では Entra External ID の設定以外は省略しています）。
 
     ```gradle
@@ -307,7 +307,7 @@ BUILD SUCCESSFUL in 2s
     }
     ```
 
-1. `web-consumer\build.gradle`を開きます。
+1. `web-consumer\build.gradle` を開きます。
 1. 以下のように OSS ライブラリの依存関係を記入します（以下の例では Entra External ID の設定以外は省略しています）。
 
     ```gradle

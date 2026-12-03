@@ -20,7 +20,7 @@ rootProject.name = 'xx-system' // ルートプロジェクトの名前
 include 'application-modules', 'web', 'batch', 'system-common' // サブプロジェクトの名前
 ```
 
-次に、ルートプロジェクトにある不要な記述を取り除きます。`build.gradle`から以下の項目を削除してください。
+次に、ルートプロジェクトにある不要な記述を取り除きます。`build.gradle` から以下の項目を削除してください。
 
 ```groovy title="{ルートプロジェクト}/build.gradle"  hl_lines="2-4 7-9 11-15 17-19 22-24 27-29"
 plugins {
