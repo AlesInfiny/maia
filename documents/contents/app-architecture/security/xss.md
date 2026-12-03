@@ -3,6 +3,8 @@ title: アプリケーション セキュリティ編
 description: アプリケーションセキュリティを 担保するための方針を説明します。
 ---
 
+<!-- cspell:ignore vbscript -->
+
 # XSS （クロスサイト・スクリプティング） {#top}
 
 ## XSS とは {#what-is-xss}

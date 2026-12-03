@@ -3,6 +3,8 @@ title: 商標
 description: AlesInfiny Maia OSS Edition の商標について説明します。
 ---
 
+<!-- cspell:ignore AISBL Commonhaus Gradlephant Slonik -->
+
 # 商標 {#top}
 
 ## 商標の利用について {#trademarks}

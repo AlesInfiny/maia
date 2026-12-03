@@ -4,7 +4,7 @@ description: CSR アプリケーションの サーバーサイドで動作す�
 ---
 
 # web プロジェクトの設定 {#top}
-<!-- cSpell:ignore hikari gelf -->
+<!-- cspell:ignore gelf -->
 
 web プロジェクトで必要な設定を解説します。
 
