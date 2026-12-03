@@ -13,6 +13,10 @@ buildscript {
 
 plugins {
   id 'com.github.spotbugs' version "$spotbugsVersion" apply false
+  // サブプロジェクトで使うプラグインのバージョンはここで集約管理する
+  id 'org.springframework.boot' version "$springBootVersion" apply false
+  id 'io.spring.dependency-management' version "$springDependencyManagementVersion" apply false
+  id 'org.springdoc.openapi-gradle-plugin' version "$springdocOpenapiGradlePluginVersion" apply false
 }
 
 // ルートプロジェクトが依存するライブラリとその推移的依存を固定
@@ -76,37 +80,37 @@ subprojects {
   dependencies {  
     // Lombokの設定
     // annotationProcessorの設定を加えないとcompileJavaでエラーが発生する
-    annotationProcessor supportDependencies.lombok
-    testAnnotationProcessor supportDependencies.lombok
-    compileOnly supportDependencies.lombok
-    testCompileOnly supportDependencies.lombok
+    annotationProcessor rootProject.ext.supportDependencies.lombok
+    testAnnotationProcessor rootProject.ext.supportDependencies.lombok
+    compileOnly rootProject.ext.supportDependencies.lombok
+    testCompileOnly rootProject.ext.supportDependencies.lombok
 
     // SpotBugsの警告対策
     // https://github.com/spotbugs/spotbugs-gradle-plugin/issues/136
-    spotbugsSlf4j  supportDependencies.slf4j
+    spotbugsSlf4j  rootProject.ext.supportDependencies.slf4j
 
     // lombok による自動生成されたコードに対するSpotBugsの警告を抑制するため、
     // SpotBugsのアノテーションを追加
-    compileOnly supportDependencies.spotbugs_annotations
-    testCompileOnly supportDependencies.spotbugs_annotations
+    compileOnly rootProject.ext.supportDependencies.spotbugs_annotations
+    testCompileOnly rootProject.ext.supportDependencies.spotbugs_annotations
 
     // MockitoのAgentを利用するための設定
     // https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
-    mockitoAgent(supportDependencies.mockito_core) {
+    mockitoAgent(rootProject.ext.supportDependencies.mockito_core) {
       transitive = false
     }
   }
 
   jacoco {
-    toolVersion = "$jacocoToolVersion"
+    toolVersion = "${rootProject.ext.jacocoToolVersion}"
   }
   checkstyle {
-    toolVersion = "$checkstyleToolVersion"
+    toolVersion = "${rootProject.ext.checkstyleToolVersion}"
     configDirectory = rootProject.file('config/checkstyle')
   } 
   spotbugs {
     excludeFilter.set(rootProject.file('config/spotbugs/exclude-filter.xml'))
-    toolVersion = "$spotbugsToolVersion"
+    toolVersion = "${rootProject.ext.spotbugsToolVersion}"
     ignoreFailures = true
   }
 

@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
 }
 
 group = 'com.dressca'
@@ -12,10 +12,10 @@ repositories {
 }
 
 dependencies {
-	implementation supportDependencies.spring_boot_starter
-	implementation supportDependencies.spring_boot_starter_log4j2
+	implementation rootProject.ext.supportDependencies.spring_boot_starter
+	implementation rootProject.ext.supportDependencies.spring_boot_starter_log4j2
 	
-	testImplementation supportDependencies.spring_boot_starter_test
+	testImplementation rootProject.ext.supportDependencies.spring_boot_starter_test
 }
 
 configurations {

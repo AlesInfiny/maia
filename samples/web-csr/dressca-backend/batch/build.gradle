@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
 }
 
 group = 'com.dressca'
@@ -12,19 +12,19 @@ repositories {
 }
 
 dependencies {
-	implementation supportDependencies.spring_boot_starter_batch_jdbc
-	implementation supportDependencies.commons_lang3
-	implementation supportDependencies.spring_boot_starter_log4j2
+	implementation rootProject.ext.supportDependencies.spring_boot_starter_batch_jdbc
+	implementation rootProject.ext.supportDependencies.commons_lang3
+	implementation rootProject.ext.supportDependencies.spring_boot_starter_log4j2
 
-	runtimeOnly supportDependencies.h2database
-	runtimeOnly supportDependencies.postgresql
+	runtimeOnly rootProject.ext.supportDependencies.h2database
+	runtimeOnly rootProject.ext.supportDependencies.postgresql
 
 	implementation project(':application-modules')
 	implementation project(':system-common')
 
-	testImplementation supportDependencies.spring_boot_starter_batch_jdbc_test
-	testImplementation supportDependencies.h2database
-	testImplementation supportDependencies.archunit_junit6
+	testImplementation rootProject.ext.supportDependencies.spring_boot_starter_batch_jdbc_test
+	testImplementation rootProject.ext.supportDependencies.h2database
+	testImplementation rootProject.ext.supportDependencies.archunit_junit6
 }
 
 configurations {

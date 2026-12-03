@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
 }
 
 group = 'com.dressca'
@@ -31,25 +31,25 @@ configurations {
 }
 
 dependencies {
-	implementation platform(supportDependencies.spring_modulith_bom)
+	implementation platform(rootProject.ext.supportDependencies.spring_modulith_bom)
 
-	implementation supportDependencies.spring_boot_starter_log4j2
-	implementation supportDependencies.spring_boot_transaction
-	implementation supportDependencies.commons_lang3
-	implementation supportDependencies.java_uuid_generator
-	implementation supportDependencies.mybatis_spring_boot_starter
+	implementation rootProject.ext.supportDependencies.spring_boot_starter_log4j2
+	implementation rootProject.ext.supportDependencies.spring_boot_transaction
+	implementation rootProject.ext.supportDependencies.commons_lang3
+	implementation rootProject.ext.supportDependencies.java_uuid_generator
+	implementation rootProject.ext.supportDependencies.mybatis_spring_boot_starter
 
   implementation project(':system-common')
 
-	testImplementation supportDependencies.spring_boot_starter_test
-	testImplementation supportDependencies.mybatis_spring_boot_starter_test
-	testImplementation supportDependencies.spring_modulith_starter_test
+	testImplementation rootProject.ext.supportDependencies.spring_boot_starter_test
+	testImplementation rootProject.ext.supportDependencies.mybatis_spring_boot_starter_test
+	testImplementation rootProject.ext.supportDependencies.spring_modulith_starter_test
 
-  compileOnly supportDependencies.spring_modulith_starter_core
+  compileOnly rootProject.ext.supportDependencies.spring_modulith_starter_core
 
-  mybatisTasks supportDependencies.mybatis_generator_core
-  mybatisTasks supportDependencies.h2database
-  mybatisTasks supportDependencies.java_parser_core
+  mybatisTasks rootProject.ext.supportDependencies.mybatis_generator_core
+  mybatisTasks rootProject.ext.supportDependencies.h2database
+  mybatisTasks rootProject.ext.supportDependencies.java_parser_core
 }
 
 bootJar{
