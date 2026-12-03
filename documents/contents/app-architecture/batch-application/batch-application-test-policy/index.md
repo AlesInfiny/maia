@@ -13,13 +13,15 @@ description: バッチアプリケーションのテスト方針を説明しま�
 本稿では、以下のテストレベルについて取り扱います。
 これ以外のテストレベルは、実行方法などを特に解説しません。
 
-1. UT0
+1. 単体テスト (UT0)
 
     アプリケーション内のクラスやメソッドが、仕様通りに実装されているか確認するテストです。
-    バッチアプリケーションの単体テストについては、[CSR アプリのバックエンドの UT0](../../client-side-rendering/test/backend-application/unit-test.md) の構成と違いはありません。
+    バッチアプリケーションの単体テストについては、[バックエンドアプリケーションの単体テスト](../../client-side-rendering/test/backend-application/unit-test.md) の構成と違いはありません。
+    ただし、 Spring Batch の単体テスト用のライブラリとして [Spring Batch Test :material-open-in-new:](https://spring.pleiades.io/spring-batch/reference/){ target=_blank } が提供されています。
+  
+    [バックエンドアプリケーションの単体テストで利用するツール](../../client-side-rendering/test/backend-application/unit-test.md#ut0-dynamic-testing-tools) と組み合わせて、バッチアプリケーションの単体テストを実装してください。
 
-1. [UT1（機能内結合テスト）](./feature-test.md)
+1. [結合テスト (ITa)](./integration-test.md)
 
-    UT0 が完了した部品を結合し、機能単位の仕様が実現できているか確認するテストです。
-    ジョブの起動からデータの変換、データベース / ファイルの書き込み処理、テスト結果の確認までを、ジョブ単位の動的テストとして実現します。
-    ツールは JUnit 、 Spring Test 、 Spring Batch Test 、 H2 を用います。
+    アプリケーションが、外部仕様に従った機能性を有しているか確認するテストです。
+    JUnit 、 Spring Test 、 H2 を用いて、ジョブの起動からデータの変換、データベース / ファイルの書き込み処理、テスト結果の確認までエンドツーエンドの動的テストを実現します。
