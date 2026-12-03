@@ -7,6 +7,7 @@ import skipFormatting from 'eslint-config-prettier/flat'
 import tseslint from 'typescript-eslint'
 import { configureVueProject } from '@vue/eslint-config-typescript'
 import jsdoc from 'eslint-plugin-jsdoc'
+import { playwrightCodingConventionRules } from './eslint.playwright-rules'
 import js from '@eslint/js'
 import {
   adminLayerDependencyRules,
@@ -64,6 +65,9 @@ export default defineConfigWithVueTs(
 
   // コーディング規約に沿わせるためのルールを適用します。
   ...codingConventionRules,
+
+  // Playwright 用のページオブジェクトに対して、追加ルールを適用します。
+  ...playwrightCodingConventionRules,
 
   // consumer / admin プロジェクトのフォルダー間の参照方向を強制します。
   ...consumerLayerDependencyRules,
