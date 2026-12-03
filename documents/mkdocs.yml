@@ -55,8 +55,8 @@ nav:
               - app-architecture/client-side-rendering/test/index.md
               - バックエンドアプリケーションのテスト:
                   - app-architecture/client-side-rendering/test/backend-application/index.md
-                  - 単体テスト ( UT0 ): app-architecture/client-side-rendering/test/backend-application/unit-test.md
-                  - 結合テスト ( ITa ): app-architecture/client-side-rendering/test/backend-application/integration-test.md
+                  - UT0: app-architecture/client-side-rendering/test/backend-application/unit-test.md
+                  - UT1（機能内結合テスト）: app-architecture/client-side-rendering/test/backend-application/feature-test.md
       - サーバーサイドレンダリング編:
           - app-architecture/server-side-rendering/index.md
           - SSR アーキテクチャ概要: app-architecture/server-side-rendering/ssr-architecture-overview.md
@@ -83,7 +83,7 @@ nav:
               - app-architecture/batch-application/batch-application-consideration/index.md
               - バッチアプリケーションの起動に時間がかかる: app-architecture/batch-application/batch-application-consideration/reduced-startup-time.md
               - メタデータテーブルの必要性について: app-architecture/batch-application/batch-application-consideration/without-using-meta-data-table.md
-          - バッチアプリケーションのテスト戦略:
+          - バッチアプリケーションのテスト方針:
               - app-architecture/batch-application/batch-application-test-policy/index.md
               - 結合テスト: app-architecture/batch-application/batch-application-test-policy/integration-test.md
       - アプリケーションセキュリティ編:
