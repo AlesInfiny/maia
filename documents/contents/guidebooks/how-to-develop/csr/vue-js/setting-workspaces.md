@@ -27,7 +27,7 @@ description: Vue.js を用いた フロントエンドアプリケーション�
 
 ## ルートプロジェクトの設定 {#setting-route-project}
 
-CI 時の Node.js や npm のバージョンを設定するために、ルートプロジェクトの package.json に `"engines"` と `packageManager` を追加し、適切なバージョンを設定してください。
+CI 時の Node.js や npm のバージョンを設定するために、ルートプロジェクトの package.json に `"engines"` と `"packageManager"` を追加し、適切なバージョンを設定してください。
 特別な理由がなければ、最新の LTS バージョンを指定します。
 Node.js の LTS バージョンの情報については、 [Node.js リリース :material-open-in-new:](https://nodejs.org/ja/about/previous-releases){ target=_blank } を参照してください。
 npm のバージョンには、指定した Node.js のバージョンに同梱されている npm のバージョンを指定します。
