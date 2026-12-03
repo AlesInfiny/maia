@@ -1,6 +1,6 @@
 <!-- textlint-disable @textlint-rule/require-header-id -->
 <!-- markdownlint-disable-file CMD001 -->
-<!-- cspell:ignore Validatable signupsignin -->
+<!-- cspell:ignore signupsignin onmicrosoft prepost -->
 
 # Microsoft Entra External ID による認証サンプル
 
