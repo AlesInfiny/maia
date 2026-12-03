@@ -224,7 +224,7 @@ const updateItemAsync = async () => {
             <select
               id="current-category"
               :value="current.categoryId"
-              name="category"
+              name="current-category"
               class="w-full border border-gray-300 bg-gray-100 px-4 py-2"
               disabled
             >

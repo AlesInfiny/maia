@@ -148,8 +148,8 @@ Playwright では `playwright.config.ts` での設定内容に応じてテスト
 サンプルアプリケーション Dressca の Consumer アプリでは、以下のように設定します。
 初期設定からの変更点をハイライトで示します。
 
-```ts title="playwright.config.ts" hl_lines="5-6 11 13-14 18-21 24-38"
---8<-- "samples/web-csr/dressca-frontend/consumer/playwright.config.ts:14:53"
+```ts title="playwright.config.ts" hl_lines="1-4 10-11 16 18-19 23-26 29-43"
+--8<-- "samples/web-csr/dressca-frontend/consumer/playwright.config.ts:9:53"
 ```
 
 - `fullyParallel`, `workers`: テストの並列実行の設定です。
@@ -175,6 +175,15 @@ Playwright では `playwright.config.ts` での設定内容に応じてテスト
     ```
 
 ### ローカルでの動作確認 {#run-local}
+
+Playwright のパッケージをインストールしただけでは、テストで使用するブラウザーはインストールされません。
+初めてテストを実行する前に、以下のコマンドで Playwright が使用するブラウザーをインストールします。
+
+```shell
+npx playwright install chromium
+```
+
+サンプルアプリケーションでは、 [ブラウザーのインストール](#ci-install-browser) で示す `prepare` スクリプトにより、 `npm install` の実行時にブラウザーをインストールしています。
 
 #### ヘッドレスモードでの動作確認 {#headless}
 
@@ -232,7 +241,7 @@ npm run test:e2e:headed
 ## CI 環境での実行 {#run-on-ci}
 
 Playwright は GitHub Actions などの CI 環境で実行できます。
-CI 環境のランナーには、ブラウザーや Java の実行環境などテストに必要な環境が存在しないため、ワークフロー内で準備する必要があります。
+CI 環境のランナーには、 Playwright が使用するブラウザーなどテストに必要な環境が存在しません。また、必要なバージョンの Java がインストールされているとは限りません。これらはワークフロー内で準備する必要があります。
 
 サンプルアプリケーション Dressca の Consumer アプリでは、以下の流れで E2E テストを CI 環境で実行しています。
 

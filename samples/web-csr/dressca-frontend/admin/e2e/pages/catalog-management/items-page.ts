@@ -48,7 +48,7 @@ export class ItemsPage extends BasePage {
   }
 
   /**
-   * カタログアイテム一覧の最初のアイテムの編集画面へ遷移します。
+   * カタログアイテム一覧の最初のアイテムの編集ボタンを取得します。
    * @returns 最初のアイテムの編集ボタン。
    */
   getFirstEditItemButton(): Locator {
