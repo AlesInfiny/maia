@@ -38,11 +38,6 @@ configurations {
 		exclude group: 'org.springframework.boot', module: 'spring-boot-starter-logging'
 	}
 }
-afterEvaluate {
-    tasks.named("forkedSpringBootRun") {
-		workingDir("$rootDir/api-docs/web-admin")
-	}
-}
 openApi {
     apiDocsUrl.set("http://localhost:8081/api-docs")
     outputDir.set(file("$rootDir/api-docs/web-admin"))
