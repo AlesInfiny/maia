@@ -56,7 +56,7 @@ nav:
               - バックエンドアプリケーションのテスト:
                   - app-architecture/client-side-rendering/test/backend-application/index.md
                   - 単体テスト ( UT0 ): app-architecture/client-side-rendering/test/backend-application/unit-test.md
-                  - UT1（機能内結合テスト）: app-architecture/client-side-rendering/test/backend-application/feature-test.md
+                  - 結合テスト ( ITa ): app-architecture/client-side-rendering/test/backend-application/integration-test.md
               - フロントエンドアプリケーションのテスト:
                   - app-architecture/client-side-rendering/test/frontend-application/index.md
       - サーバーサイドレンダリング編:

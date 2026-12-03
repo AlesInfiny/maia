@@ -38,17 +38,14 @@ test.describe('買い物', () => {
     })
 
     await test.step('注文を確定する', async () => {
-      // 合計が表示されるまで待機
-      await expect(checkoutPage.getTotalPrice()).toHaveText(/\d/)
-
-      totalPriceOnCheckout = (await checkoutPage.getTotalPrice().innerText()).trim()
+      totalPriceOnCheckout = await checkoutPage.getTotalPrice()
       await checkoutPage.confirmOrder()
     })
 
     await test.step('注文完了を確認する', async () => {
       await expect(donePage.getOrderingCompletedMessage()).toBeVisible()
       await expect(page).toHaveURL(/\/ordering\/done\/.+/)
-      await expect(donePage.getTotalPrice()).toHaveText(totalPriceOnCheckout)
+      expect(await donePage.getTotalPrice()).toBe(totalPriceOnCheckout)
     })
   })
 })
