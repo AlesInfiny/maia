@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
 }
 
 group = 'com.dressca'
@@ -12,24 +12,24 @@ repositories {
 }
 
 dependencies {
-	implementation supportDependencies.spring_boot_starter_webmvc
-	implementation supportDependencies.spring_boot_starter_security
-	implementation supportDependencies.spring_boot_starter_validation
-	implementation supportDependencies.spring_boot_starter_actuator
-	implementation supportDependencies.commons_lang3
+	implementation libs.spring.boot.starter.webmvc
+	implementation libs.spring.boot.starter.security
+	implementation libs.spring.boot.starter.validation
+	implementation libs.spring.boot.starter.actuator
+	implementation libs.commons.lang3
 	
 	implementation project(':application-modules')
 	implementation project(':system-common')
 
-	annotationProcessor supportDependencies.spring_boot_configuration_processor
+	annotationProcessor libs.spring.boot.configuration.processor
 	
-	testImplementation supportDependencies.spring_boot_starter_webmvc_test
-	testImplementation supportDependencies.spring_boot_starter_security_test
-	testImplementation supportDependencies.spring_boot_starter_log4j2
-  testImplementation supportDependencies.springdoc_openapi_starter_webmvc_ui
-	testImplementation supportDependencies.archunit_junit6
+	testImplementation libs.spring.boot.starter.webmvc.test
+	testImplementation libs.spring.boot.starter.security.test
+	testImplementation libs.spring.boot.starter.log4j2
+  testImplementation libs.springdoc.openapi.starter.webmvc.ui
+	testImplementation libs.archunit.junit6
 	
-	testRuntimeOnly supportDependencies.h2database
+	testRuntimeOnly libs.h2database
 }
 
 configurations {

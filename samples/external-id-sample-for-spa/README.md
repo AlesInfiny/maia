@@ -56,7 +56,8 @@ Azure サブスクリプションを持っていない場合、 [無料アカウ
 ```text
 auth-backend
 ├ build.gradle .......................................... プロジェクトのビルド設定やバックエンドアプリケーション全体で利用するライブラリの依存関係を記載する設定ファイル
-├ dependencies.gradle ................................... ライブラリのバージョン管理を行う設定ファイル
+├ gradle
+|  └ libs.versions.toml ................................ プラグインやライブラリのバージョン管理を行うバージョンカタログ
 └ web
 　 ├ src\main
 　 |  ├ java\com\dressca\web 
@@ -296,15 +297,12 @@ BUILD SUCCESSFUL in 2s
 以下、 Dressca アプリケーション (Consumer) のバックエンドアプリケーションに認証機能を適用する手順を示します。
 
 1. [バックエンドアプリケーションの設定](#バックエンドアプリケーションの設定) を参照し、 `web-consumer\src\main\resources\application.properties` を設定、ライブラリを追加します。
-1. `dependencies.gradle`を開きます。
-1. 以下のように OSS ライブラリの依存関係を記入します（以下の例では Entra External ID の設定以外は省略しています）。
+1. `gradle\libs.versions.toml`を開きます。
+1. 以下のように OSS ライブラリの依存関係を `[libraries]` セクションに記入します（以下の例では Entra External ID の設定以外は省略しています）。
 
-    ```gradle
-    ext {
-      supportDependencies = [
-        spring_boot_starter_security_oauth2_resource_server : "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server",
-      ]
-    }
+    ```toml
+    [libraries]
+    spring-boot-starter-security-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server" }
     ```
 
 1. `web-consumer\build.gradle`を開きます。
@@ -312,7 +310,7 @@ BUILD SUCCESSFUL in 2s
 
     ```gradle
     dependencies {
-      implementation supportDependencies.spring_boot_starter_security_oauth2_resource_server
+      implementation libs.spring.boot.starter.security.oauth2.resource.server
     }
     ```
 

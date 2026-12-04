@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
 }
 
 group = 'com.dressca.cms'
@@ -31,17 +31,17 @@ configurations {
 }
 
 dependencies {
-	implementation supportDependencies.mybatis_spring_boot_starter
-	implementation supportDependencies.h2database
-	implementation supportDependencies.postgresql
+	implementation libs.mybatis.spring.boot.starter
+	implementation libs.h2database
+	implementation libs.postgresql
   
   implementation project(':system-common')
 
-	testImplementation supportDependencies.mybatis_spring_boot_starter_test
+	testImplementation libs.mybatis.spring.boot.starter.test
 
-  mybatisTasks supportDependencies.mybatis_generator_core
-  mybatisTasks supportDependencies.h2database
-  mybatisTasks supportDependencies.java_parser_core
+  mybatisTasks libs.mybatis.generator.core
+  mybatisTasks libs.h2database
+  mybatisTasks libs.java.parser.core
 }
 
 bootJar {
