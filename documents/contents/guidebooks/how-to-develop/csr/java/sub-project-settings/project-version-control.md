@@ -62,14 +62,18 @@ buildscript {
 [プロジェクトの共通設定](../common-project-settings.md#common-plugin) で解説した SpotBugs プラグインのバージョンも、同様に変数を参照する形に修正します。
 併せて、各サブプロジェクトで共通して利用するライブラリや Checkstyle・SpotBugs・JaCoCo の `toolVersion` も変数を参照する形に修正します。
 
+<!-- textlint-disable @textlint-ja/no-synonyms -->
+
 !!! info "親プロジェクトのプロパティは `rootProject.ext` で明示的に参照する"
     `subprojects` ブロックや各サブプロジェクトの `build.gradle` から、ルートプロジェクトの `ext` プロパティを `supportDependencies.xxx` や `"${checkstyleToolVersion}"` のように、プロジェクトを指定せずに参照できます。
-    これは親プロジェクトのプロパティを暗黙的に遡って解決する書き方で、 Gradle 9.6 以降で非推奨になり、次のメジャーバージョンで廃止される予定です。
+    これは親プロジェクトのプロパティを暗黙的に遡って解決する書き方で、 Gradle 9.6 以降で非推奨になり、 Gradle 10 で廃止される予定です。
     そのため、 `rootProject.ext.xxx` のようにルートプロジェクトを明示して参照します。
     詳細は [Gradle 公式ドキュメントの移行ガイド :material-open-in-new:](https://docs.gradle.org/9.9.0/userguide/upgrading_version_9.html#deprecated_implicit_lookup_in_parent_projects){ target=_blank } を参照してください。
 
     なお、サブプロジェクトの `plugins` ブロックからは `rootProject.ext` を参照できません。
     そのため、サブプロジェクトで使用するプラグインのバージョンは、ルートプロジェクトの `plugins` ブロックに `apply false` を付けて指定します。
+
+<!-- textlint-enable @textlint-ja/no-synonyms -->
 
 ```groovy title="{ルートプロジェクト}/build.gradle" hl_lines="2-5 9-12 14-15 18 22 28"
 plugins {
