@@ -1,8 +1,8 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
-	id 'org.springdoc.openapi-gradle-plugin' version "${springdocOpenapiGradlePluginVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
+	id 'org.springdoc.openapi-gradle-plugin'
 }
 
 group = 'com.dressca'
@@ -13,24 +13,24 @@ repositories {
 }
 
 dependencies {
-	implementation supportDependencies.spring_boot_starter_webmvc
-	implementation supportDependencies.spring_boot_starter_security
-	implementation supportDependencies.spring_boot_starter_validation
-	implementation supportDependencies.spring_boot_starter_actuator
-	implementation supportDependencies.spring_boot_starter_log4j2
-	implementation supportDependencies.springdoc_openapi_starter_webmvc_ui
-	implementation supportDependencies.commons_lang3
-	implementation supportDependencies.h2database
+	implementation libs.spring.boot.starter.webmvc
+	implementation libs.spring.boot.starter.security
+	implementation libs.spring.boot.starter.validation
+	implementation libs.spring.boot.starter.actuator
+	implementation libs.spring.boot.starter.log4j2
+	implementation libs.springdoc.openapi.starter.webmvc.ui
+	implementation libs.commons.lang3
+	implementation libs.h2database
 
 	implementation project(':application-modules')
 	implementation project(':system-common')
 	implementation project(':web')
 
-	runtimeOnly supportDependencies.postgresql
+	runtimeOnly libs.postgresql
 
-	testImplementation supportDependencies.spring_boot_starter_webmvc_test
-	testImplementation supportDependencies.spring_boot_starter_security_test
-	testImplementation supportDependencies.archunit_junit6
+	testImplementation libs.spring.boot.starter.webmvc.test
+	testImplementation libs.spring.boot.starter.security.test
+	testImplementation libs.archunit.junit6
 }
 
 configurations {
