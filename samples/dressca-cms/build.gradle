@@ -7,12 +7,10 @@
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.process.CommandLineArgumentProvider
 
-buildscript {
-  apply from: 'dependencies.gradle'
-}
-
 plugins {
-  id 'com.github.spotbugs' version "$spotbugsVersion" apply false
+  alias(libs.plugins.spotbugs) apply false
+  alias(libs.plugins.spring.boot) apply false
+  alias(libs.plugins.spring.dependency.management) apply false
 }
 
 // ルートプロジェクトが依存するライブラリとその推移的依存を固定
@@ -76,37 +74,37 @@ subprojects {
   dependencies {  
     // Lombokの設定
     // annotationProcessorの設定を加えないとcompileJavaでエラーが発生する
-    annotationProcessor supportDependencies.lombok
-    testAnnotationProcessor supportDependencies.lombok
-    compileOnly supportDependencies.lombok
-    testCompileOnly supportDependencies.lombok
+    annotationProcessor libs.lombok
+    testAnnotationProcessor libs.lombok
+    compileOnly libs.lombok
+    testCompileOnly libs.lombok
 
     // SpotBugsの警告対策
     // https://github.com/spotbugs/spotbugs-gradle-plugin/issues/136
-    spotbugsSlf4j  supportDependencies.slf4j
+    spotbugsSlf4j  libs.slf4j.simple
 
     // lombok による自動生成されたコードに対するSpotBugsの警告を抑制するため、
     // SpotBugsのアノテーションを追加
-    compileOnly supportDependencies.spotbugs_annotations
-    testCompileOnly supportDependencies.spotbugs_annotations
+    compileOnly libs.spotbugs.annotations
+    testCompileOnly libs.spotbugs.annotations
 
     // MockitoのAgentを利用するための設定
     // https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
-    mockitoAgent(supportDependencies.mockito_core) {
+    mockitoAgent(libs.mockito.core) {
       transitive = false
     }
   }
 
   jacoco {
-    toolVersion = "$jacocoToolVersion"
+    toolVersion = libs.versions.jacoco.get()
   }
   checkstyle {
-    toolVersion = "$checkstyleToolVersion"
+    toolVersion = libs.versions.checkstyle.get()
     configDirectory = rootProject.file('config/checkstyle')
   } 
   spotbugs {
     excludeFilter.set(rootProject.file('config/spotbugs/exclude-filter.xml'))
-    toolVersion = "$spotbugsToolVersion"
+    toolVersion = libs.versions.spotbugs.get()
     ignoreFailures = true
   }
 

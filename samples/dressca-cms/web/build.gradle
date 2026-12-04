@@ -1,7 +1,7 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot' version "${springBootVersion}"
-	id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
+	id 'org.springframework.boot'
+	id 'io.spring.dependency-management'
 }
 
 group = 'com.dressca.cms'
@@ -12,23 +12,23 @@ repositories {
 }
 
 dependencies {
-	implementation supportDependencies.spring_boot_starter_actuator
-	implementation supportDependencies.spring_boot_starter_log4j2
-	implementation supportDependencies.spring_boot_starter_security
-	implementation supportDependencies.spring_boot_starter_thymeleaf
-	implementation supportDependencies.spring_boot_starter_validation
-	implementation supportDependencies.spring_boot_starter_webmvc
+	implementation libs.spring.boot.starter.actuator
+	implementation libs.spring.boot.starter.log4j2
+	implementation libs.spring.boot.starter.security
+	implementation libs.spring.boot.starter.thymeleaf
+	implementation libs.spring.boot.starter.validation
+	implementation libs.spring.boot.starter.webmvc
 	
-	implementation supportDependencies.commons_lang3
-	implementation supportDependencies.h2database
-	implementation supportDependencies.springdoc_openapi_starter_webmvc_ui
-	implementation supportDependencies.thymeleaf_layout_dialect
+	implementation libs.commons.lang3
+	implementation libs.h2database
+	implementation libs.springdoc.openapi.starter.webmvc.ui
+	implementation libs.thymeleaf.layout.dialect
 	
 	implementation project(':announcement')
 	implementation project(':authentication')
 	implementation project(':system-common')
 	
-	testImplementation supportDependencies.spring_boot_starter_security_test
+	testImplementation libs.spring.boot.starter.security.test
 }
 
 configurations {
