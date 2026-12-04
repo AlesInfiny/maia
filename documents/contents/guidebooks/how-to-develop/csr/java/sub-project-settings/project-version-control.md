@@ -63,8 +63,8 @@ buildscript {
 併せて、各サブプロジェクトで共通して利用するライブラリや Checkstyle・SpotBugs・JaCoCo の `toolVersion` も変数を参照する形に修正します。
 
 !!! info "親プロジェクトのプロパティは `rootProject.ext` で明示的に参照する"
-    `subprojects` ブロックや各サブプロジェクトの `build.gradle` から、ルートプロジェクトの `ext` プロパティを `supportDependencies.xxx` や `"${checkstyleToolVersion}"` のように、プロジェクトを指定せずに参照することもできます。
-    これは親プロジェクトのプロパティを暗黙的に遡って解決する書き方で、 Gradle 9.6 以降で非推奨になり、 Gradle 10 で廃止される予定です。
+    `subprojects` ブロックや各サブプロジェクトの `build.gradle` から、ルートプロジェクトの `ext` プロパティを `supportDependencies.xxx` や `"${checkstyleToolVersion}"` のように、プロジェクトを指定せずに参照できます。
+    これは親プロジェクトのプロパティを暗黙的に遡って解決する書き方で、 Gradle 9.6 以降で非推奨になり、次のメジャーバージョンで廃止される予定です。
     そのため、 `rootProject.ext.xxx` のようにルートプロジェクトを明示して参照します。
     詳細は [Gradle 公式ドキュメントの移行ガイド :material-open-in-new:](https://docs.gradle.org/9.9.0/userguide/upgrading_version_9.html#deprecated_implicit_lookup_in_parent_projects){ target=_blank } を参照してください。
 
@@ -210,7 +210,6 @@ subprojects {
 ## サブプロジェクトの設定 {#config-sub-project}
 
 各サブプロジェクトでは、下記のように、プラグインはバージョンを指定せずに記載し、依存ライブラリはルートプロジェクトの `ext` プロパティ（ `rootProject.ext` ）から読み取る形に修正します。
-なお、 `java` プラグインはルートプロジェクトの `subprojects` ブロックで適用済みのため、各サブプロジェクトで指定する必要はありません。
 以下に、バージョン定義を `dependencies.gradle` に移管した web プロジェクトの `build.gradle` の一部を示します。
 
 !!! info "Groovy ファイルにおける一重引用符と二重引用符の使い分け"
