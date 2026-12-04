@@ -50,7 +50,7 @@ ext {
     `dependencies.gradle` には依存ライブラリのバージョン部分のみを定義してもかまいません。
     しかし、ライブラリ定義文字列全体を変数として定義することで、 GitHub が提供する依存関係監視ツール [Dependabot :material-open-in-new:](https://docs.github.com/ja/code-security/dependabot){ target=_blank } による通知が受けられます。
 
-次に、上記ファイルをルートプロジェクトの `build.gradle` 内の `buildscript` ブロックで読み込みます。これにより、各サブプロジェクトからそれぞれの変数を参照できるようになります。
+次に、上記ファイルをルートプロジェクトの `build.gradle` 内の `buildscript` ブロックで読み込みます。これにより、 `dependencies.gradle` の `ext` ブロックで定義した変数が、ルートプロジェクトの `ext` プロパティとして参照できるようになります。
 以下に示す `buildscript` ブロックを、ルートプロジェクトの `build.gradle` の先頭に追加してください。
 
 ```groovy title="{ルートプロジェクト}/build.gradle"
@@ -62,32 +62,44 @@ buildscript {
 [プロジェクトの共通設定](../common-project-settings.md#common-plugin) で解説した SpotBugs プラグインのバージョンも、同様に変数を参照する形に修正します。
 併せて、各サブプロジェクトで共通して利用するライブラリや Checkstyle・SpotBugs・JaCoCo の `toolVersion` も変数を参照する形に修正します。
 
-```groovy title="{ルートプロジェクト}/build.gradle" hl_lines="2 6-9 11-12 15 18 21"
+!!! info "親プロジェクトのプロパティは `rootProject.ext` で明示的に参照する"
+    `subprojects` ブロックや各サブプロジェクトの `build.gradle` から、ルートプロジェクトの `ext` プロパティを `supportDependencies.xxx` や `"${checkstyleToolVersion}"` のように、プロジェクトを指定せずに参照することもできます。
+    これは親プロジェクトのプロパティを暗黙的に遡って解決する書き方で、 Gradle 9.6 以降で非推奨になり、 Gradle 10 で廃止される予定です。
+    そのため、 `rootProject.ext.xxx` のようにルートプロジェクトを明示して参照します。
+    詳細は [Gradle 公式ドキュメントの移行ガイド :material-open-in-new:](https://docs.gradle.org/9.9.0/userguide/upgrading_version_9.html#deprecated_implicit_lookup_in_parent_projects){ target=_blank } を参照してください。
+
+    なお、サブプロジェクトの `plugins` ブロックからは `rootProject.ext` を参照できません。
+    そのため、サブプロジェクトで使用するプラグインのバージョンは、ルートプロジェクトの `plugins` ブロックに `apply false` を付けて指定します。
+
+```groovy title="{ルートプロジェクト}/build.gradle" hl_lines="2-5 9-12 14-15 18 22 28"
 plugins {
   id 'com.github.spotbugs' version "${spotbugsVersion}" apply false
+  id 'org.springframework.boot' version "${springBootVersion}" apply false
+  id 'io.spring.dependency-management' version "${springDependencyManagementVersion}" apply false
+  id 'org.springdoc.openapi-gradle-plugin' version "${springdocOpenapiGradlePluginVersion}" apply false
 }
 
 subprojects {
-  annotationProcessor supportDependencies.lombok
-  testAnnotationProcessor supportDependencies.lombok
-  compileOnly supportDependencies.lombok
-  testCompileOnly supportDependencies.lombok
+  annotationProcessor rootProject.ext.supportDependencies.lombok
+  testAnnotationProcessor rootProject.ext.supportDependencies.lombok
+  compileOnly rootProject.ext.supportDependencies.lombok
+  testCompileOnly rootProject.ext.supportDependencies.lombok
 
-  compileOnly supportDependencies.spotbugs_annotations
-  testCompileOnly supportDependencies.spotbugs_annotations
+  compileOnly rootProject.ext.supportDependencies.spotbugs_annotations
+  testCompileOnly rootProject.ext.supportDependencies.spotbugs_annotations
   
   checkstyle {
-    toolVersion = "${checkstyleToolVersion}"
+    toolVersion = "${rootProject.ext.checkstyleToolVersion}"
   }
 
   spotbugs {
-    toolVersion = "${spotbugsToolVersion}"
+    toolVersion = "${rootProject.ext.spotbugsToolVersion}"
     excludeFilter.set(rootProject.file('フィルタファイルのパス'))
     ignoreFailures = true
   }
 
   jacoco {
-    toolVersion = "${jacocoToolVersion}"
+    toolVersion = "${rootProject.ext.jacocoToolVersion}"
   }
 }
 ```
@@ -101,6 +113,9 @@ subprojects {
 
     plugins {
       id 'com.github.spotbugs' version "${spotbugsVersion}" apply false
+      id 'org.springframework.boot' version "${springBootVersion}" apply false
+      id 'io.spring.dependency-management' version "${springDependencyManagementVersion}" apply false
+      id 'org.springdoc.openapi-gradle-plugin' version "${springdocOpenapiGradlePluginVersion}" apply false
     }
 
     dependencyLocking {
@@ -126,17 +141,17 @@ subprojects {
 
       dependencies {
         // Lombok の設定
-        annotationProcessor supportDependencies.lombok
-        testAnnotationProcessor supportDependencies.lombok
-        compileOnly supportDependencies.lombok
-        testCompileOnly supportDependencies.lombok
+        annotationProcessor rootProject.ext.supportDependencies.lombok
+        testAnnotationProcessor rootProject.ext.supportDependencies.lombok
+        compileOnly rootProject.ext.supportDependencies.lombok
+        testCompileOnly rootProject.ext.supportDependencies.lombok
 
-        compileOnly supportDependencies.spotbugs_annotations
-        testCompileOnly supportDependencies.spotbugs_annotations
+        compileOnly rootProject.ext.supportDependencies.spotbugs_annotations
+        testCompileOnly rootProject.ext.supportDependencies.spotbugs_annotations
 
         // SpotBugsの警告対策
         // https://github.com/spotbugs/spotbugs-gradle-plugin/issues/136
-        spotbugsSlf4j supportDependencies.slf4j
+        spotbugsSlf4j rootProject.ext.supportDependencies.slf4j
       }
 
       test {
@@ -148,11 +163,11 @@ subprojects {
       }
 
       checkstyle {
-        toolVersion = "${checkstyleToolVersion}"
+        toolVersion = "${rootProject.ext.checkstyleToolVersion}"
       }
 
       spotbugs {
-        toolVersion = "${spotbugsToolVersion}"
+        toolVersion = "${rootProject.ext.spotbugsToolVersion}"
         excludeFilter.set(rootProject.file('フィルタファイルのパス'))
         ignoreFailures = true
       }
@@ -169,7 +184,7 @@ subprojects {
       }
 
       jacoco {
-        toolVersion = "${jacocoToolVersion}"
+        toolVersion = "${rootProject.ext.jacocoToolVersion}"
       }
 
       jacocoTestReport {
@@ -194,32 +209,32 @@ subprojects {
 
 ## サブプロジェクトの設定 {#config-sub-project}
 
-各サブプロジェクトでは、下記のように `dependencies.gradle` で定義された変数を読み取る形にプラグインや依存ライブラリの記載を修正します。
+各サブプロジェクトでは、下記のように、プラグインはバージョンを指定せずに記載し、依存ライブラリはルートプロジェクトの `ext` プロパティ（ `rootProject.ext` ）から読み取る形に修正します。
+なお、 `java` プラグインはルートプロジェクトの `subprojects` ブロックで適用済みのため、各サブプロジェクトで指定する必要はありません。
 以下に、バージョン定義を `dependencies.gradle` に移管した web プロジェクトの `build.gradle` の一部を示します。
 
 !!! info "Groovy ファイルにおける一重引用符と二重引用符の使い分け"
     Groovy では文字列は一重引用符で囲み、変数を含む文字列は二重引用符で囲んで表現します。
     変数を含む文字列を一重引用符で囲むとエラーが出るため、注意して使い分けてください。
 
-```groovy title="web/build.gradle" hl_lines="3-5 9-13 18"
+```groovy title="web/build.gradle" hl_lines="2-4 8-12 17"
 plugins {
-  id 'java'
-  id 'org.springframework.boot' version "${springBootVersion}"
-  id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
-  id 'org.springdoc.openapi-gradle-plugin' version "${springdocOpenapiGradlePluginVersion}"
+  id 'org.springframework.boot'
+  id 'io.spring.dependency-management'
+  id 'org.springdoc.openapi-gradle-plugin'
 }
 
 dependencies {
-  implementation supportDependencies.spring_boot_starter_webmvc
-  implementation supportDependencies.spring_boot_starter_actuator
-  implementation supportDependencies.spring_boot_starter_log4j2
-  implementation supportDependencies.springdoc_openapi_starter_webmvc_ui
-  implementation supportDependencies.h2database
+  implementation rootProject.ext.supportDependencies.spring_boot_starter_webmvc
+  implementation rootProject.ext.supportDependencies.spring_boot_starter_actuator
+  implementation rootProject.ext.supportDependencies.spring_boot_starter_log4j2
+  implementation rootProject.ext.supportDependencies.springdoc_openapi_starter_webmvc_ui
+  implementation rootProject.ext.supportDependencies.h2database
 
   implementation project(':application-modules')
   implementation project(':system-common')
 
-  testImplementation supportDependencies.spring_boot_starter_webmvc_test
+  testImplementation rootProject.ext.supportDependencies.spring_boot_starter_webmvc_test
 }
 ```
 
@@ -227,10 +242,9 @@ dependencies {
 
     ```groovy title="web/build.gradle"
     plugins {
-      id 'java'
-      id 'org.springframework.boot' version "${springBootVersion}"
-      id 'io.spring.dependency-management' version "${springDependencyManagementVersion}"
-      id 'org.springdoc.openapi-gradle-plugin' version "${springdocOpenapiGradlePluginVersion}"
+      id 'org.springframework.boot'
+      id 'io.spring.dependency-management'
+      id 'org.springdoc.openapi-gradle-plugin'
     }
 
     group = 'プロジェクトのグループ名'
@@ -242,16 +256,16 @@ dependencies {
     }
 
     dependencies {
-      implementation supportDependencies.spring_boot_starter_webmvc
-      implementation supportDependencies.spring_boot_starter_actuator
-      implementation supportDependencies.spring_boot_starter_log4j2
-      implementation supportDependencies.springdoc_openapi_starter_webmvc_ui
-      implementation supportDependencies.h2database
+      implementation rootProject.ext.supportDependencies.spring_boot_starter_webmvc
+      implementation rootProject.ext.supportDependencies.spring_boot_starter_actuator
+      implementation rootProject.ext.supportDependencies.spring_boot_starter_log4j2
+      implementation rootProject.ext.supportDependencies.springdoc_openapi_starter_webmvc_ui
+      implementation rootProject.ext.supportDependencies.h2database
       
       implementation project(':application-modules')
       implementation project(':system-common')
 
-      testImplementation supportDependencies.spring_boot_starter_webmvc_test
+      testImplementation rootProject.ext.supportDependencies.spring_boot_starter_webmvc_test
       // その他、プロジェクトに必要な依存ライブラリは任意で追加してください。
     }
 
