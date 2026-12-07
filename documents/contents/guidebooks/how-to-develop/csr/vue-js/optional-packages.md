@@ -59,6 +59,10 @@ description: Vue.js を用いた フロントエンドアプリケーション�
 
     Web API 仕様からクライアントコードの自動生成（[インストール方法](create-api-client-code.md#install-open-api-generator)）
 
+- [postcss-html :material-open-in-new:](https://github.com/ota-meshi/postcss-html){ target=_blank }
+
+    .vue ファイルの `<style>` ブロックを Stylelint で解析するための構文（[インストール方法](static-verification-and-format.md#install-stylelint)）
+
 - [Stylelint :material-open-in-new:](https://stylelint.io/){ target=_blank }
 
     CSS の静的検証ツール（[インストール方法](static-verification-and-format.md#install-stylelint)）
@@ -70,6 +74,14 @@ description: Vue.js を用いた フロントエンドアプリケーション�
 - [stylelint-config-recommended-vue :material-open-in-new:](https://github.com/ota-meshi/stylelint-config-recommended-vue){ target=_blank }
 
     Stylelint の .vue ファイル向け推奨設定（[インストール方法](static-verification-and-format.md#install-stylelint)）
+
+- [stylelint-config-recommended :material-open-in-new:](https://github.com/stylelint/stylelint-config-recommended){ target=_blank }
+
+    stylelint-config-recommended-vue が継承する Stylelint の推奨設定（[インストール方法](static-verification-and-format.md#install-stylelint)）
+
+- [stylelint-config-html :material-open-in-new:](https://github.com/ota-meshi/stylelint-config-html){ target=_blank }
+
+    stylelint-config-recommended-vue が継承する HTML 形式のファイル向けの設定（[インストール方法](static-verification-and-format.md#install-stylelint)）
 
 - [VeeValidate :material-open-in-new:](https://vee-validate.logaretm.com/v4/){ target=_blank }
 
