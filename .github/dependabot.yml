@@ -88,6 +88,16 @@ updates:
     # どちらでも同じ結果になるよう、具体的なグループを先に、patterns: ["*"] のグループを最後に置く
     # patterns を省略したグループはワイルドカードより優先されるため、残りを拾うグループにも "*" を指定する
     groups:
+      # Stylelint の本体と共有設定は互いに 1 つの major にしか対応せず、major を個別 PR にすると単独では CI を通らないため、major もまとめる（#3816）
+      stylelint-packages:
+        patterns:
+          - "stylelint"
+          - "stylelint-*"
+          - "postcss-html"
+        update-types:
+          - "major"
+          - "minor"
+          - "patch"
       lint-packages:
         patterns:
           - "eslint"
@@ -98,8 +108,6 @@ updates:
           - "@vue/eslint-config-*"
           - "@vitest/eslint-plugin"
           - "prettier"
-          - "stylelint"
-          - "stylelint-*"
         update-types:
           - "minor"
           - "patch"
