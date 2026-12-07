@@ -413,7 +413,7 @@ stylelint-config-recommended 、 stylelint-config-html 、 postcss-html は、 s
 | stylelint-config-recommended-vue | Stylelint の .vue ファイル向け推奨設定                                    |
 | stylelint-config-recommended     | stylelint-config-recommended-vue が継承する Stylelint の推奨設定          |
 | stylelint-config-html            | stylelint-config-recommended-vue が継承する HTML 形式のファイル向けの設定 |
-| postcss-html                     | .vue ファイルの `<style>` ブロックを解析するための構文                    |
+| postcss-html                     | .vue ファイルの `<style>` ブロックを Stylelint で解析するための構文       |
 
 ### Stylelint の設定 {#settings-stylelint}
 
