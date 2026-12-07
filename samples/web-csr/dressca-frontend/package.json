@@ -35,8 +35,8 @@
     "admin"
   ],
   "engines": {
-    "node": "^24.21.0",
-    "npm": "^11.19.0"
+    "node": "^26.14.0",
+    "npm": "^11.21.3"
   },
-  "packageManager": "npm@11.19.0"
+  "packageManager": "npm@11.21.3"
 }
