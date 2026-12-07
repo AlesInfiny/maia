@@ -45,9 +45,6 @@ jobs:
           java-version: '25'
           cache: 'gradle'
 
-      - name: gradlew に実行権限付与
-        run: chmod +x ../dressca-backend/gradlew
-
       - name: node パッケージのインストール
         run: npm ci --ignore-scripts
 

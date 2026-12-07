@@ -82,7 +82,7 @@ CI 環境のランナーに、 JDK などバックエンドアプリの実行に
 Toolchain の設定については、 [Java プラグイン](./common-project-settings.md#java-plugin) を参照してください。
 
 ```yml title=".github/workflows/samples-dressca-consumer-e2e.ci.yml"
---8<-- ".github/workflows/samples-dressca-consumer-e2e.ci.yml:40:45"
+--8<-- ".github/workflows/samples-dressca-consumer-e2e.ci.yml:41:46"
 ```
 
 `cache` に `'gradle'` を指定すると、 Gradle の依存ライブラリなどがキャッシュされ、次回以降のワークフローの実行時間を短縮できます。
@@ -90,12 +90,18 @@ Toolchain の設定については、 [Java プラグイン](./common-project-se
 ### Gradle ラッパーへの実行権限の付与 {#grant-gradlew-permission-on-ci}
 
 Linux のランナーで `./gradlew` を実行するには、 `gradlew` ファイルに実行権限が必要です。
-Git のリポジトリで `gradlew` に実行権限が記録されていない場合、チェックアウトした `gradlew` をそのまま実行できません。
-サンプルアプリケーションでは、 E2E テストの実行前に `chmod` コマンドで実行権限を付与します。
+ランナーは、 Git のリポジトリに記録された実行権限のとおりに `gradlew` をチェックアウトします。
+サンプルアプリケーションでは、 Git のリポジトリに `gradlew` の実行権限を記録しているため、ワークフローに実行権限を付与する手順はありません。
 
-```yml title=".github/workflows/samples-dressca-consumer-e2e.ci.yml"
---8<-- ".github/workflows/samples-dressca-consumer-e2e.ci.yml:47:48"
+Windows で `gradlew` を新しく Git に追加すると、実行権限のない状態で記録されます。
+その場合は、以下のコマンドで実行権限を記録してからコミットします。
+
+```shell
+git update-index --chmod=+x gradlew
 ```
+
+`git ls-files -s gradlew` の出力の先頭が `100755` であれば、実行権限が記録されています。
+一度記録した実行権限は、 Git for Windows の既定の設定（ `core.fileMode` が `false` ）であれば、 Windows で `gradlew` を編集しても維持されます。
 
 ### データベースの準備 {#prepare-database-on-ci}
 
