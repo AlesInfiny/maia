@@ -65,7 +65,7 @@ Playwright 自体は TypeScript の型チェックを行わないため、`tscon
 ```
 
 - `extends`
-    - Node.js v26 系に合わせるため、継承元を `@tsconfig/node26/tsconfig.json` に変更します。
+    - 継承元を `@tsconfig/node26` に変更します。
 - `include`
     - 型チェックの対象とするフォルダーを指定します。
 - `compilerOptions.module`, `compilerOptions.moduleResolution`
