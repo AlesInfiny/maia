@@ -1,5 +1,5 @@
 ---
-# cspell:ignore mikepenz dorny
+# cspell:ignore mikepenz
 name: Dressca CMSに対するプルリクエスト時の単体テスト実行
 
 on:

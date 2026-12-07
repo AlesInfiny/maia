@@ -1,5 +1,5 @@
 ---
-# cspell:ignore htmlmin inlinehilite materialx prebuild pymdownx superfences twemoji
+# cspell:ignore htmlmin inlinehilite pymdownx superfences twemoji
 site_name: AlesInfiny Maia OSS Edition
 site_url: https://maia.alesinfiny.org/
 docs_dir: contents
@@ -57,6 +57,8 @@ nav:
                   - app-architecture/client-side-rendering/test/backend-application/index.md
                   - UT0: app-architecture/client-side-rendering/test/backend-application/unit-test.md
                   - UT1（機能内結合テスト）: app-architecture/client-side-rendering/test/backend-application/feature-test.md
+              - フロントエンドアプリケーションのテスト:
+                  - app-architecture/client-side-rendering/test/frontend-application/index.md
       - サーバーサイドレンダリング編:
           - app-architecture/server-side-rendering/index.md
           - SSR アーキテクチャ概要: app-architecture/server-side-rendering/ssr-architecture-overview.md
@@ -132,6 +134,7 @@ nav:
                   - カスタムエラーの設定: guidebooks/how-to-develop/csr/vue-js/custom-error-settings.md
                   - イベントハンドリングの設定: guidebooks/how-to-develop/csr/vue-js/event-handling-settings.md
                   - モックモードの設定: guidebooks/how-to-develop/csr/vue-js/mock-mode-settings.md
+                  - E2E テストの設定: guidebooks/how-to-develop/csr/vue-js/e2e-test-settings.md
                   - CSS の設定と CSS フレームワークの適用: guidebooks/how-to-develop/csr/vue-js/css.md
               - ローカル開発環境の構築:
                   - guidebooks/how-to-develop/csr/local-environment/index.md
