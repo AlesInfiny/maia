@@ -1,4 +1,4 @@
-# cspell:ignore mikepenz dorny
+# cspell:ignore mikepenz
 name: external-id-sample-for-spa CI
 
 on:

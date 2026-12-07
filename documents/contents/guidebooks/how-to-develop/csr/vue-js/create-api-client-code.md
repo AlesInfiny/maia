@@ -57,33 +57,23 @@ package.json の scripts セクションにタスクを追加します。
 ワークスペースの直下に、設定ファイルを作成します。
 
 ```json title="openapisettings.json"
-{
-  "inputSpec": "./../../dressca-backend/api-docs/web-consumer/api-specification.json",
-  "generatorName": "typescript-axios",
-  "outputDir": "./src/system-common/generated/api-client",
-  "additionalProperties": {
-    "withSeparateModelsAndApi": "true",
-    "modelPackage": "models",
-    "apiPackage": "api",
-    "supportsES6": "true"
-  }
-}
+--8<-- "samples/web-csr/dressca-frontend/consumer/openapisettings.json"
 ```
 
 <!-- cspell:enable -->
 
 設定ファイルの内容について説明します。
 
-| キー                         | 設定値                                                      | 意味                                                                       |
-| ---------------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `"inputSpec"`                | `"./../../dressca-backend/api-docs/api-specification.json"` | 入力の API 仕様書を指定します。                                            |
-| `"generatorName"`            | `"typescript-axios"`                                        | 使用するジェネレーターを指定します。                                       |
-| `"outputDir"`                | `"./src/system-common/generated/api-client"`                | 生成されたコードの出力先を設定します。                                     |
-| `"additionalProperties"`     | -                                                           | 使用するジェネレーターごとに固有の値[^2]をキー・バリュー形式で設定します。 |
-| `"withSeparateModelsAndApi"` | `"true"`                                                    | model と API を別クラス・別フォルダーに配置します。                        |
-| `"modelPackage"`             | `"models"`                                                  | クラスのパッケージ名を「models」に設定します。                             |
-| `"apiPackage"`               | `"api"`                                                     | API クラスのパッケージ名を「api」に設定します。                            |
-| `"supportsES6"`              | `"true"`                                                    | ES6 に準拠したコードを生成します。                                         |
+| キー                         | 設定値                                                                   | 意味                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| `"inputSpec"`                | `"./../../dressca-backend/api-docs/web-consumer/api-specification.json"` | 入力の API 仕様書を指定します。                                            |
+| `"generatorName"`            | `"typescript-axios"`                                                     | 使用するジェネレーターを指定します。                                       |
+| `"outputDir"`                | `"./src/system-common/generated/api-client"`                             | 生成されたコードの出力先を設定します。                                     |
+| `"additionalProperties"`     | -                                                                        | 使用するジェネレーターごとに固有の値[^2]をキー・バリュー形式で設定します。 |
+| `"withSeparateModelsAndApi"` | `"true"`                                                                 | model と API を別クラス・別フォルダーに配置します。                        |
+| `"modelPackage"`             | `"models"`                                                               | クラスのパッケージ名を「models」に設定します。                             |
+| `"apiPackage"`               | `"api"`                                                                  | API クラスのパッケージ名を「api」に設定します。                            |
+| `"supportsES6"`              | `"true"`                                                                 | ES6 に準拠したコードを生成します。                                         |
 
 ## クライアントコードの生成 {#create-client-code}
 

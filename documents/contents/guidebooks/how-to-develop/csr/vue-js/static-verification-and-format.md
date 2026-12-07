@@ -130,7 +130,7 @@ npm run lint
 [コーディング規約](../../../conventions/coding-conventions.md) に沿うように設定を追加・変更します。
 初期設定からの変更点をハイライトで示します。
 
-```typescript title="サンプルアプリケーションの eslint.config.ts" hl_lines="7-15 17-20 28-34 39 43 47 50-57 60-63 66 69-70 75 81 85-88"
+```typescript title="サンプルアプリケーションの eslint.config.ts" hl_lines="7-16 18-21 29-35 40 44 48 51-58 61-64 67 69-70 73-74 79 85 89-92"
 --8<-- "samples/web-csr/dressca-frontend/eslint.config.ts"
 ```
 
@@ -203,7 +203,7 @@ ESLint がルートプロジェクトの設定ファイルを自動的に認識�
 Vue ファイルに適用するルールを、 `flat/essential` から `flat/recommended` に変更します。
 
 ```typescript
-pluginVue.configs['flat/recommended'],
+...pluginVue.configs['flat/recommended'],
 ```
 
 TypeScript の型情報を使用するルールを使用するため、 `vueTsConfigs.recommended` を `vueTsConfigs.recommendedTypeChecked` に変更します。
@@ -256,7 +256,7 @@ ESLint は eslint.config.ts の先頭から設定の内容をマージするの�
 ```typescript
 {
   name: 'app/additional-rules',
-  files: ['**/*.{ts,mts,tsx,vue}'],
+  files: ['**/*.{vue,ts,mts,tsx}'],
   rules: {
     'no-console': 'warn',
     'no-alert': 'warn',
@@ -385,7 +385,7 @@ npm run lint
 
 ## Stylelint {#stylelint}
 
-CSS ファイルおよび、 Vue ファイルの`<template>`ブロック、`<style>`ブロックに記述する CSS に対して静的解析をするため、 Stylelint を導入します。
+CSS ファイルおよび、 Vue ファイルの `<template>` ブロック、`<style>` ブロックに記述する CSS に対して静的解析をするため、 Stylelint を導入します。
 [ブランクプロジェクトの作成](./create-vuejs-blank-project.md) 時には追加されないため、手動でインストールする必要があります。
 
 ### Stylelint のインストール {#install-stylelint}

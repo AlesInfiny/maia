@@ -168,63 +168,63 @@ const updateItemAsync = async () => {
         <div class="m-8 text-4xl">変更前</div>
         <form class="text-xl">
           <div class="mb-6">
-            <label for="item-id" class="mb-2 block font-bold">アイテムID</label>
+            <label for="current-item-id" class="mb-2 block font-bold">アイテムID</label>
             <input
-              id="item-id"
+              id="current-item-id"
               :value="current.id"
               type="text"
-              name="item-id"
+              name="current-item-id"
               class="w-full border border-gray-300 px-4 py-2"
               disabled
             />
           </div>
           <div class="mb-6">
-            <label for="item-name" class="mb-2 block font-bold">アイテム名</label>
+            <label for="current-item-name" class="mb-2 block font-bold">アイテム名</label>
             <input
-              id="item-name"
+              id="current-item-name"
               :value="current.name"
               type="text"
-              name="item-name"
+              name="current-item-name"
               class="w-full border border-gray-300 px-4 py-2"
               disabled
             />
           </div>
           <div class="mb-6">
-            <label for="description" class="mb-2 block font-bold">説明</label>
+            <label for="current-description" class="mb-2 block font-bold">説明</label>
             <textarea
-              id="description"
+              id="current-description"
               :value="current.description"
-              name="description"
+              name="current-description"
               class="w-full border border-gray-300 px-4 py-2"
               disabled
             ></textarea>
           </div>
           <div class="mb-6">
-            <label for="unit-price" class="mb-2 block font-bold">単価</label>
+            <label for="current-unit-price" class="mb-2 block font-bold">単価</label>
             <input
-              id="unit-price"
+              id="current-unit-price"
               :value="current.price"
-              name="unit-price"
+              name="current-unit-price"
               class="w-full border border-gray-300 px-4 py-2"
               disabled
             />
           </div>
           <div class="mb-6">
-            <label for="product-code" class="mb-2 block font-bold">商品コード</label>
+            <label for="current-product-code" class="mb-2 block font-bold">商品コード</label>
             <input
-              id="product-code"
+              id="current-product-code"
               :value="current.productCode"
-              name="product-code"
+              name="current-product-code"
               class="w-full border border-gray-300 px-4 py-2"
               disabled
             />
           </div>
           <div class="mb-4">
-            <label for="category" class="mb-2 block font-bold">カテゴリ</label>
+            <label for="current-category" class="mb-2 block font-bold">カテゴリ</label>
             <select
-              id="category"
+              id="current-category"
               :value="current.categoryId"
-              name="category"
+              name="current-category"
               class="w-full border border-gray-300 bg-gray-100 px-4 py-2"
               disabled
             >
@@ -234,11 +234,11 @@ const updateItemAsync = async () => {
             </select>
           </div>
           <div class="mb-4">
-            <label for="brand" class="mb-2 block font-bold">ブランド</label>
+            <label for="current-brand" class="mb-2 block font-bold">ブランド</label>
             <select
-              id="brand"
+              id="current-brand"
               :value="current.brandId"
-              name="brand"
+              name="current-brand"
               class="w-full border border-gray-300 bg-gray-100 px-4 py-2"
               disabled
             >
@@ -286,7 +286,7 @@ const updateItemAsync = async () => {
             </p>
           </div>
           <div class="mb-4">
-            <label for="description" class="mb-2 block font-bold">説明</label>
+            <label for="item-description" class="mb-2 block font-bold">説明</label>
             <textarea
               id="item-description"
               v-model="form.itemDescription"
