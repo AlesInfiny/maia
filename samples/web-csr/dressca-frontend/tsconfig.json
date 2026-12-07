@@ -1,5 +1,5 @@
 {
-  "extends": "@tsconfig/node24/tsconfig.json",
+  "extends": "@tsconfig/node26/tsconfig.json",
   "include": ["eslint.config.ts", "eslint.project-rules.ts", "eslint.project-rules.test.ts"],
   "compilerOptions": {
     "noEmit": true,
