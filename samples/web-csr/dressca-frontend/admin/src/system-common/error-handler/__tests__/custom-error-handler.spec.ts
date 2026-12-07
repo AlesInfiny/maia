@@ -26,7 +26,6 @@ describe('useCustomErrorHandler', () => {
 
   beforeEach(() => {
     handleErrorAsync = useCustomErrorHandler()
-    emitMock.mockClear()
   })
 
   describe('CanceledError の処理', () => {
