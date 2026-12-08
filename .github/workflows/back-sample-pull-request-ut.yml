@@ -30,6 +30,9 @@ jobs:
           java-version: '25'
           cache: 'gradle'
 
+      - name: gradlewに実行権限付与
+        run: chmod +x samples/web-csr/dressca-backend/gradlew
+
       - id: run-build-and-tests
         name: ビルド（コンパイル, 静的テスト, JUnit）実行
         run: ./gradlew build > build-result.txt

@@ -91,7 +91,12 @@ Toolchain の設定については、 [Java プラグイン](./common-project-se
 
 Linux のランナーで `./gradlew` を実行するには、 `gradlew` ファイルに実行権限が必要です。
 ランナーは、 Git のリポジトリに記録された実行権限のとおりに `gradlew` をチェックアウトします。
-サンプルアプリケーションでは、 Git のリポジトリに `gradlew` の実行権限を記録しているため、ワークフローに実行権限を付与する手順はありません。
+サンプルアプリケーションでは、 Git のリポジトリに `gradlew` の実行権限を記録しています。
+あわせて、 Git に記録した実行権限が失われた場合に備えて、ワークフローでも `chmod` コマンドで実行権限を付与します。
+
+```yml title=".github/workflows/samples-dressca-consumer-e2e.ci.yml"
+--8<-- ".github/workflows/samples-dressca-consumer-e2e.ci.yml:48:49"
+```
 
 Windows で `gradlew` を新しく Git に追加すると、実行権限のない状態で記録されます。
 その場合は、以下のコマンドで実行権限を記録してからコミットします。
