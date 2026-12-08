@@ -86,7 +86,7 @@ npm run dev
 ### Tailwind CSS 用の Stylelint の設定 {#settings-stylelint-for-tailwind-css}
 
 Tailwind CSS に固有の構文に対して不要な警告が出力されないように、 Stylelint の設定を変更します。
-ワークスペース直下の .stylelintrc.js に次のような設定を追記します。
+ルートプロジェクトの直下の .stylelintrc.js に次のような設定を追記します。
 
 ```javascript title="Tailwind CSS 用の .stylelintrc.js" hl_lines="3-33"
 export default {

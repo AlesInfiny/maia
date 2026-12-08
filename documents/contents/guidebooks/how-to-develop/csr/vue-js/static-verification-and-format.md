@@ -395,17 +395,25 @@ CSS ファイルおよび、 Vue ファイルの `<template>` ブロック、`<s
 ```shell linenums="0"
 npm install -D stylelint \
   stylelint-config-standard \
-  stylelint-config-recommended-vue
+  stylelint-config-recommended-vue \
+  stylelint-config-recommended \
+  stylelint-config-html \
+  postcss-html
 ```
 
 Stylelint および、標準の設定や vue ファイルで使用する設定等をインストールします。
+stylelint-config-recommended 、 stylelint-config-html 、 postcss-html は、 stylelint-config-recommended-vue のピア依存関係です。
+バージョンを各ワークスペースの package.json で管理するため、明示的にインストールします。
 サンプルアプリケーションでは以下をインストールしています。
 
-| パッケージ名                     | 使用目的                               |
-| -------------------------------- | -------------------------------------- |
-| stylelint                        | cssファイルの構文検証                  |
-| stylelint-config-standard        | Stylelint の標準設定                   |
-| stylelint-config-recommended-vue | Stylelint の .vue ファイル向け推奨設定 |
+| パッケージ名                     | 使用目的                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------- |
+| stylelint                        | cssファイルの構文検証                                                     |
+| stylelint-config-standard        | Stylelint の標準設定                                                      |
+| stylelint-config-recommended-vue | Stylelint の .vue ファイル向け推奨設定                                    |
+| stylelint-config-recommended     | stylelint-config-recommended-vue が継承する Stylelint の推奨設定          |
+| stylelint-config-html            | stylelint-config-recommended-vue が継承する HTML 形式のファイル向けの設定 |
+| postcss-html                     | .vue ファイルの `<style>` ブロックを Stylelint で解析するための構文       |
 
 ### Stylelint の設定 {#settings-stylelint}
 
