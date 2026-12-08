@@ -426,7 +426,6 @@ export default {
   overrides: [
     {
       files: ['**/*.vue'],
-      /** Vue ファイルの <style> ブロック内を Lint するための設定です。*/
       customSyntax: 'postcss-html',
     },
   ],
