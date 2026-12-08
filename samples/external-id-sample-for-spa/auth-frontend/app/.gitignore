@@ -30,4 +30,4 @@ coverage
 .eslintcache
 
 # Vitest
-__screenshots__/
+.vitest/
