@@ -88,7 +88,13 @@ npm run dev
 Tailwind CSS に固有の構文に対して不要な警告が出力されないように、 Stylelint の設定を変更します。
 ルートプロジェクトの直下の .stylelintrc.js に次のような設定を追記します。
 
-```javascript title="Tailwind CSS 用の .stylelintrc.js" hl_lines="3-41"
+```javascript title="Tailwind CSS 用の .stylelintrc.js" hl_lines="1-5 9-32 39-49"
+/**
+ * Tailwind CSS が提供する関数 --alpha() と --spacing() を含む値です。
+ * https://tailwindcss.com/docs/functions-and-directives#functions
+ **/
+const tailwindFunctionValue = /--(alpha|spacing)\(/
+
 export default {
   extends: ['stylelint-config-standard', 'stylelint-config-recommended-vue'],
   rules: {
@@ -110,24 +116,9 @@ export default {
         ],
       },
     ],
-    'function-no-unknown': [
+    'declaration-property-value-no-unknown': [
       true,
-      {
-        ignoreFunctions: [
-          /**
-           * Tailwind CSS が提供する関数をホワイトリストに登録します。
-           * https://tailwindcss.com/docs/functions-and-directives#functions
-           **/
-          'alpha',
-          'spacing',
-          /**
-           * Vue の <style> ブロックで使う v-bind() をホワイトリストに登録します。
-           * stylelint-config-recommended-vue の同じ設定は、このルールの指定で上書きされるため、ここでも登録します。
-           * https://vuejs.org/api/sfc-css-features.html#v-bind-in-css
-           **/
-          'v-bind',
-        ],
-      },
+      { ignoreProperties: { '/.*/': [tailwindFunctionValue] } },
     ],
   },
   ignoreFiles: ['dist/**/*'],
@@ -136,6 +127,17 @@ export default {
       files: ['**/*.vue'],
       /** Vue ファイルの <style> ブロック内を Lint するための設定です。*/
       customSyntax: 'postcss-html',
+      rules: {
+        /**
+         * Vue の <style> ブロックで使う v-bind() を含む値も除外します。
+         * stylelint-config-recommended-vue の同じ設定は、トップレベルのこのルールの指定で上書きされるため、ここでも指定します。
+         * https://vuejs.org/api/sfc-css-features.html#v-bind-in-css
+         **/
+        'declaration-property-value-no-unknown': [
+          true,
+          { ignoreProperties: { '/.*/': [tailwindFunctionValue, /v-bind\(.+\)/] } },
+        ],
+      },
     },
   ],
 }

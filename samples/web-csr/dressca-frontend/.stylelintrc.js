@@ -1,3 +1,9 @@
+/**
+ * Tailwind CSS が提供する関数 --alpha() と --spacing() を含む値です。
+ * https://tailwindcss.com/docs/functions-and-directives#functions
+ **/
+const tailwindFunctionValue = /--(alpha|spacing)\(/
+
 export default {
   extends: ['stylelint-config-standard', 'stylelint-config-recommended-vue'],
   rules: {
@@ -19,24 +25,9 @@ export default {
         ],
       },
     ],
-    'function-no-unknown': [
+    'declaration-property-value-no-unknown': [
       true,
-      {
-        ignoreFunctions: [
-          /**
-           * Tailwind CSS が提供する関数をホワイトリストに登録します。
-           * https://tailwindcss.com/docs/functions-and-directives#functions
-           **/
-          'alpha',
-          'spacing',
-          /**
-           * Vue の <style> ブロックで使う v-bind() をホワイトリストに登録します。
-           * stylelint-config-recommended-vue の同じ設定は、このルールの指定で上書きされるため、ここでも登録します。
-           * https://vuejs.org/api/sfc-css-features.html#v-bind-in-css
-           **/
-          'v-bind',
-        ],
-      },
+      { ignoreProperties: { '/.*/': [tailwindFunctionValue] } },
     ],
   },
   ignoreFiles: ['dist/**/*', 'coverage/**/*', '**/playwright-report/**/*'],
@@ -45,6 +36,17 @@ export default {
       files: ['**/*.vue'],
       /** Vue ファイルの <style> ブロック内を Lint するための設定です。*/
       customSyntax: 'postcss-html',
+      rules: {
+        /**
+         * Vue の <style> ブロックで使う v-bind() を含む値も除外します。
+         * stylelint-config-recommended-vue の同じ設定は、トップレベルのこのルールの指定で上書きされるため、ここでも指定します。
+         * https://vuejs.org/api/sfc-css-features.html#v-bind-in-css
+         **/
+        'declaration-property-value-no-unknown': [
+          true,
+          { ignoreProperties: { '/.*/': [tailwindFunctionValue, /v-bind\(.+\)/] } },
+        ],
+      },
     },
   ],
 }
