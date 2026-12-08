@@ -88,7 +88,7 @@ npm run dev
 Tailwind CSS に固有の構文に対して不要な警告が出力されないように、 Stylelint の設定を変更します。
 ルートプロジェクトの直下の .stylelintrc.js に次のような設定を追記します。
 
-```javascript title="Tailwind CSS 用の .stylelintrc.js" hl_lines="3-33"
+```javascript title="Tailwind CSS 用の .stylelintrc.js" hl_lines="3-41"
 export default {
   extends: ['stylelint-config-standard', 'stylelint-config-recommended-vue'],
   rules: {
@@ -113,11 +113,20 @@ export default {
     'function-no-unknown': [
       true,
       {
-        /**
-         * Tailwind CSS が提供する関数をホワイトリストに登録します。
-         * https://tailwindcss.com/docs/functions-and-directives#functions
-         **/
-        ignoreFunctions: ['alpha', 'spacing'],
+        ignoreFunctions: [
+          /**
+           * Tailwind CSS が提供する関数をホワイトリストに登録します。
+           * https://tailwindcss.com/docs/functions-and-directives#functions
+           **/
+          'alpha',
+          'spacing',
+          /**
+           * Vue の <style> ブロックで使う v-bind() をホワイトリストに登録します。
+           * stylelint-config-recommended-vue の同じ設定は、このルールの指定で上書きされるため、ここでも登録します。
+           * https://vuejs.org/api/sfc-css-features.html#v-bind-in-css
+           **/
+          'v-bind',
+        ],
       },
     ],
   },

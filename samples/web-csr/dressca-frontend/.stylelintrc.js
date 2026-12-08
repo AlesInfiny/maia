@@ -22,11 +22,20 @@ export default {
     'function-no-unknown': [
       true,
       {
-        /**
-         * Tailwind CSS が提供する関数をホワイトリストに登録します。
-         * https://tailwindcss.com/docs/functions-and-directives#functions
-         **/
-        ignoreFunctions: ['alpha', 'spacing'],
+        ignoreFunctions: [
+          /**
+           * Tailwind CSS が提供する関数をホワイトリストに登録します。
+           * https://tailwindcss.com/docs/functions-and-directives#functions
+           **/
+          'alpha',
+          'spacing',
+          /**
+           * Vue の <style> ブロックで使う v-bind() をホワイトリストに登録します。
+           * stylelint-config-recommended-vue の同じ設定は、このルールの指定で上書きされるため、ここでも登録します。
+           * https://vuejs.org/api/sfc-css-features.html#v-bind-in-css
+           **/
+          'v-bind',
+        ],
       },
     ],
   },
