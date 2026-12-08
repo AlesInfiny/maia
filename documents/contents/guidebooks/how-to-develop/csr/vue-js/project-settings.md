@@ -46,6 +46,11 @@ Project Reference 機能については [Project References :material-open-in-ne
 ![tsconfigの継承関係](../../../../images/guidebooks/how-to-develop/csr/vue-js/vue-tsconfig-light.png#only-light){ loading=lazy }
 ![tsconfigの継承関係](../../../../images/guidebooks/how-to-develop/csr/vue-js/vue-tsconfig-dark.png#only-dark){ loading=lazy }
 
+!!! note "create-vue との差分"
+
+    create-vue v3.24.0 が生成する tsconfig は `@tsconfig/node24` を継承します。
+    本ガイドでは Node.js v26 系に合わせて `@tsconfig/node26` に変更し、 `@types/node` も v26 系に更新しています。
+
 ### tsconfig の設定値の解説 {#tsconfig}
 
 ??? example "tsconfig.json の設定例"
@@ -70,10 +75,11 @@ Project Reference 機能については [Project References :material-open-in-ne
 
 ??? example "tsconfig.node.json の設定例"
 
+    `extends` キーの継承元を `@tsconfig/node26` に変更しています。
     E2E テストには Playwright を使用するので、 `include` キーから cypress.config.\* を削除しています。
     また、 eslint.config.\* は [静的コード分析とフォーマット](./static-verification-and-format.md#mono-repo-config) の手順でルートプロジェクトに移動するため、 `include` キーから削除しています。
 
-    ```json title="サンプルアプリケーション の tsconfig.node.json" hl_lines="3"
+    ```json title="サンプルアプリケーション の tsconfig.node.json" hl_lines="2-3"
     --8<-- "samples/web-csr/dressca-frontend/consumer/tsconfig.node.json"
     ```
 

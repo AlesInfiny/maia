@@ -27,7 +27,6 @@ export default defineConfig((configEnv) =>
         },
         projects: [
           {
-            extends: true,
             test: {
               name: 'unit',
               environment: 'jsdom',
@@ -36,7 +35,6 @@ export default defineConfig((configEnv) =>
             },
           },
           {
-            extends: true,
             test: {
               name: 'browser',
               include: browserTestFiles,

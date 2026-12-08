@@ -60,10 +60,12 @@ Playwright 自体は TypeScript の型チェックを行わないため、`tscon
 `create-vue` でプロジェクト作成時に追加される `e2e/tsconfig.json` を以下のように設定します。
 初期設定からの変更点をハイライトで示します。
 
-```json title="e2e/tsconfig.json" hl_lines="3 5-11"
+```json title="e2e/tsconfig.json" hl_lines="2-3 5-11"
 --8<-- "samples/web-csr/dressca-frontend/consumer/e2e/tsconfig.json"
 ```
 
+- `extends`
+    - 継承元を `@tsconfig/node26` に変更します。
 - `include`
     - 型チェックの対象とするフォルダーを指定します。
 - `compilerOptions.module`, `compilerOptions.moduleResolution`

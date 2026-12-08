@@ -31,7 +31,7 @@ CI 時の Node.js や npm のバージョンを設定するために、ルート
 特別な理由がなければ、最新の LTS バージョンを指定します。
 Node.js の LTS バージョンの情報については、 [Node.js リリース :material-open-in-new:](https://nodejs.org/ja/about/previous-releases){ target=_blank } を参照してください。
 npm のバージョンには、指定した Node.js のバージョンに同梱されている npm のバージョンを指定します。
-以下は、 Node.js v24.21.0 と、同梱されている npm v11.19.0 を指定する例です。
+以下は、 Node.js v26.14.0 と、同梱されている npm v11.21.3 を指定する例です。
 
 ```json title="package.json（ルート）" hl_lines="14-18"
 {
@@ -48,10 +48,10 @@ npm のバージョンには、指定した Node.js のバージョンに同梱�
   "author": "",
   "license": "ISC",
   "engines": {
-    "node": "^24.21.0",
-    "npm": "^11.19.0"
+    "node": "^26.14.0",
+    "npm": "^11.21.3"
   },
-  "packageManager": "npm@11.19.0"
+  "packageManager": "npm@11.21.3"
 }
 ```
 
@@ -61,8 +61,8 @@ npm のバージョンには、指定した Node.js のバージョンに同梱�
 {
   "name": "workspace-name",
   "engines": {
-    "node": "^24.21.0",
-    "npm": "^11.19.0"
+    "node": "^26.14.0",
+    "npm": "^11.21.3"
   },
 }
 ```

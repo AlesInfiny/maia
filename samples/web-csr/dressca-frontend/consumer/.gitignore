@@ -37,5 +37,4 @@ coverage
 /playwright/.auth/
 
 # Vitest
-__screenshots__/
-.vitest-attachments/
+.vitest/
