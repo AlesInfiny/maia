@@ -58,9 +58,9 @@ function dialog(screen: LocatorSelectors, text: string) {
   return screen.getByRole('dialog').filter({ hasText: text })
 }
 
-const deleteConfirmBody = 'カタログアイテムを削除します。'
+const deleteConfirmBody = 'カタログアイテムを削除します。削除したアイテムは復元できません。'
 const deleteNoticeBody = 'カタログアイテムを削除しました。'
-const updateConfirmBody = 'カタログアイテムを更新します。'
+const updateConfirmBody = 'カタログアイテムを更新します。更新したアイテムは元に戻せません。'
 const updateNoticeBody = 'カタログアイテムを更新しました。'
 
 /**
