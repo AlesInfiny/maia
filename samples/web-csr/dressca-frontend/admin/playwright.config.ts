@@ -13,8 +13,8 @@ const gradlew = process.platform === 'win32' ? 'gradlew.bat' : './gradlew'
 
 export default defineConfig({
   testDir: './e2e',
-  // consumer と admin のバックエンドは同一の H2 データベース（ localhost:9092 ）を
-  // 共有するため、テストを並列実行するとデータの競合が発生します。
+  // テストはすべて同じ H2 データベース（ localhost:9092 ）を読み書きするため、
+  // 並列実行すると、テスト同士が互いの結果に影響する可能性があります。
   fullyParallel: false,
   workers: 1,
   forbidOnly: !!process.env.CI,

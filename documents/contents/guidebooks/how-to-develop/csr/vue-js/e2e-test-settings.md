@@ -155,7 +155,7 @@ Playwright では `playwright.config.ts` での設定内容に応じてテスト
 ```
 
 - `fullyParallel`, `workers`: テストの並列実行の設定です。
-    - Dressca の Consumer アプリと Admin アプリのバックエンドアプリは同一の H2 データベースを共有するため、テストを並列実行せず、単一のワーカーで実行します。
+    - Dressca では、 [テスト実行時のバックエンドアプリの起動](../java/e2e-test-backend-settings.md#start-backend-on-test) で説明する理由により、テストを単一のワーカーで実行します。
 - `reporter`: テスト結果を出力するレポーターを指定します。
     - ローカルでの実行時は HTML レポーター、 CI 環境では JSON レポーターと github レポーターを指定します。設定可能なレポーターについては [Reporters :material-open-in-new:](https://playwright.dev/docs/test-reporters){ target=_blank } を参照してください。
 - `use.baseURL`: テスト実行時のベース URL を指定します。
@@ -164,8 +164,7 @@ Playwright では `playwright.config.ts` での設定内容に応じてテスト
     - 実行例ではブラウザーの種類は chromium のみ設定していますが、必要に応じて他のブラウザーも追加できます。 `projects` で設定可能なブラウザー等については [Projects :material-open-in-new:](https://playwright.dev/docs/test-projects){ target=_blank } を参照してください。
 - `webServer`: テスト実行時に起動するサーバーを指定します。
     - Dressca は CSR アプリケーションのため、フロントエンド・バックエンドアプリを起動できるよう設定します。
-    - バックエンドアプリは Gradle の `bootRunDev` タスクで起動し、データベースを含めた起動完了をヘルスチェック API で確認します。
-    - Gradle ラッパーの実行方法は OS によって異なるため、実行環境に応じてコマンドを切り替えています。
+    - バックエンドアプリの起動の設定については、 [テスト実行時のバックエンドアプリの起動](../java/e2e-test-backend-settings.md#start-backend-on-test) を参照してください。
 
 ??? info "プロキシ設定環境下での実行"
 
@@ -243,17 +242,16 @@ npm run test:e2e:headed
 ## CI 環境での実行 {#run-on-ci}
 
 Playwright は GitHub Actions などの CI 環境で実行できます。
-CI 環境のランナーには、 Playwright が使用するブラウザーなどテストに必要な環境が存在しません。また、必要なバージョンの Java がインストールされているとは限りません。これらはワークフロー内で準備する必要があります。
+CI 環境のランナーには、 Playwright が使用するブラウザーなどテストに必要な環境が存在しないため、ワークフロー内で準備する必要があります。
 
 サンプルアプリケーション Dressca の Consumer アプリでは、以下の流れで E2E テストを CI 環境で実行しています。
 
-1. Node.js と JDK のインストール
+1. Node.js のインストール
+1. JDK のインストール
+1. Gradle ラッパーへの実行権限の付与
 1. Playwright が使用するブラウザーのインストール
 1. E2E テストの実行
 1. テスト結果の出力
-
-バックエンドアプリは、 [テスト実行時の設定](#test-config-settings) の `webServer` により E2E テストの実行時に起動します。
-データベースにはバックエンドアプリが起動するインメモリの H2 を使用するため、 CI 環境でデータベースを別途準備する必要はありません。
 
 以降の設定内容は GitHub Actions を前提としています。
 
@@ -262,6 +260,8 @@ CI 環境のランナーには、 Playwright が使用するブラウザーな�
     ```yml title=".github/workflows/samples-dressca-consumer-e2e.ci.yml"
     --8<-- ".github/workflows/samples-dressca-consumer-e2e.ci.yml"
     ```
+
+なお、 JDK や Gradle ラッパーなど、バックエンド側の設定については、 [CI 環境でのバックエンド設定](../java/e2e-test-backend-settings.md#backend-settings-on-ci) を参照してください。
 
 ### ブラウザーのインストール {#ci-install-browser}
 
