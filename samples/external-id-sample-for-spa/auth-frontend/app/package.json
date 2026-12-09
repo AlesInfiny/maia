@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@openapitools/openapi-generator-cli": "2.43.0",
+    "@openapitools/openapi-generator-cli": "2.44.0",
     "@pinia/testing": "2.0.2",
     "@tsconfig/node26": "26.0.2",
     "@types/jsdom": "28.0.0",
