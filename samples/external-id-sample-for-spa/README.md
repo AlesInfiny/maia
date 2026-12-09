@@ -312,7 +312,7 @@ BUILD SUCCESSFUL in 2s
 
     ```gradle
     dependencies {
-      implementation supportDependencies.spring_boot_starter_security_oauth2_resource_server
+      implementation rootProject.ext.supportDependencies.spring_boot_starter_security_oauth2_resource_server
     }
     ```
 
