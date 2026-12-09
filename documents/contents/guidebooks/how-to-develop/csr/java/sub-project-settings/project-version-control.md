@@ -75,7 +75,7 @@ buildscript {
 
 <!-- textlint-enable @textlint-ja/no-synonyms -->
 
-```groovy title="{ルートプロジェクト}/build.gradle" hl_lines="2-5 9-12 14-15 18 22 28"
+```groovy title="{ルートプロジェクト}/build.gradle" hl_lines="2-5 10-13 15-16 20 24 30"
 plugins {
   id 'com.github.spotbugs' version "${spotbugsVersion}" apply false
   id 'org.springframework.boot' version "${springBootVersion}" apply false
@@ -84,14 +84,16 @@ plugins {
 }
 
 subprojects {
-  annotationProcessor rootProject.ext.supportDependencies.lombok
-  testAnnotationProcessor rootProject.ext.supportDependencies.lombok
-  compileOnly rootProject.ext.supportDependencies.lombok
-  testCompileOnly rootProject.ext.supportDependencies.lombok
+  dependencies {
+    annotationProcessor rootProject.ext.supportDependencies.lombok
+    testAnnotationProcessor rootProject.ext.supportDependencies.lombok
+    compileOnly rootProject.ext.supportDependencies.lombok
+    testCompileOnly rootProject.ext.supportDependencies.lombok
 
-  compileOnly rootProject.ext.supportDependencies.spotbugs_annotations
-  testCompileOnly rootProject.ext.supportDependencies.spotbugs_annotations
-  
+    compileOnly rootProject.ext.supportDependencies.spotbugs_annotations
+    testCompileOnly rootProject.ext.supportDependencies.spotbugs_annotations
+  }
+
   checkstyle {
     toolVersion = "${rootProject.ext.checkstyleToolVersion}"
   }
