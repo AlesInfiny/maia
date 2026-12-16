@@ -14,6 +14,7 @@ import com.dressca.applicationmodules.assetsmanagement.internal.domain.repositor
 import com.dressca.applicationmodules.assetsmanagement.internal.domain.store.AssetStore;
 import com.dressca.systemcommon.log.AbstractStructuredLogger;
 import java.util.Optional;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -62,7 +63,7 @@ public class AssetApplicationServiceTest {
     String assetCode = "ExistAssetCode";
 
     // 期待する戻り値
-    Asset asset = new Asset(assetCode, "png");
+    Asset asset = Asset.reconstruct(UUID.randomUUID(), assetCode, "png");
     Resource resource = new FileSystemResource("test");
     AssetResourceInfo expected = new AssetResourceInfo(asset, resource);
 
@@ -105,7 +106,7 @@ public class AssetApplicationServiceTest {
     String assetCode = "NotExistAssetCode";
 
     // 期待する戻り値
-    Asset asset = new Asset(assetCode, "png");
+    Asset asset = Asset.reconstruct(UUID.randomUUID(), assetCode, "png");
 
     // モックの設定
     when(this.repository.findByAssetCode(assetCode)).thenReturn(Optional.of(asset));

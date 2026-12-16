@@ -6,6 +6,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.dressca.applicationmodules.ApplicationModulesTestConfig;
+import com.dressca.applicationmodules.shopping.DisplayItemTestFactory;
 import com.dressca.applicationmodules.shopping.entity.DisplayItem;
 import com.dressca.applicationmodules.shopping.internal.domain.repository.DisplayItemRepository;
 import java.math.BigDecimal;
@@ -164,13 +165,7 @@ public class DisplayItemDomainServiceTest {
   }
 
   private DisplayItem createDisplayItem(UUID id) {
-    String defaultDescription = "Description.";
-    String defaultName = "Name";
-    BigDecimal defaultPrice = BigDecimal.valueOf(100_000_000L);
-    String defaultProductCode = "C000000001";
-    boolean defaultIsDeleted = false;
-
-    return new DisplayItem(id, defaultName, defaultDescription, defaultPrice, defaultProductCode,
-        UUID.randomUUID(), UUID.randomUUID(), defaultIsDeleted);
+    return DisplayItemTestFactory.createDisplayItem(id, "Name", BigDecimal.valueOf(100_000_000L),
+        List.of());
   }
 }

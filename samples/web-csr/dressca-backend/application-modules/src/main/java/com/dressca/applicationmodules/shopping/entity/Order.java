@@ -10,20 +10,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import lombok.ToString;
 
 /**
  * 注文のエンティティです。
  */
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter
+@ToString
+@EqualsAndHashCode
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Order {
+  @NonNull
   private UUID id;
   private List<OrderItem> orderItems = new ArrayList<>();
   private Account account;
+  @NonNull
   private UUID buyerId;
   private LocalDateTime orderDate = LocalDateTime.now();
   private ShipTo shipToAddress;
@@ -33,19 +39,14 @@ public class Order {
   private BigDecimal consumptionTax;
   private BigDecimal totalPrice;
 
-  /**
-   * {@link Order} クラスのインスタンスを初期化します。
-   *
-   * @param buyerId 購入者 ID 。
-   * @param shipToAddress 宛先住所。
-   * @param orderItems 商品リスト。
-   */
-  public Order(UUID buyerId, ShipTo shipToAddress, List<OrderItem> orderItems) {
-    this.id = UuidGenerator.generate();
+  private Order(@NonNull UUID id, @NonNull UUID buyerId, ShipTo shipToAddress,
+      @NonNull List<OrderItem> orderItems) {
+    this.id = id;
     this.buyerId = buyerId;
     this.shipToAddress = shipToAddress == null ? null
         : new ShipTo(shipToAddress.getFullName(), shipToAddress.getAddress());
     this.orderItems = new ArrayList<>(orderItems);
+    this.orderItems.forEach(item -> item.assignOrder(this.id));
     this.account = new Account(this.orderItems.stream()
         .map(item -> new AccountItem(item.getQuantity(), item.getUnitPrice()))
         .collect(Collectors.toList()));
@@ -54,5 +55,17 @@ public class Order {
     this.deliveryCharge = this.account.getDeliveryCharge();
     this.consumptionTax = this.account.getConsumptionTax();
     this.totalPrice = this.account.getTotalPrice();
+  }
+
+  /**
+   * 注文を確定します。合計金額や送料、消費税は、注文アイテムから計算します。
+   *
+   * @param buyerId 購入者 ID 。
+   * @param shipToAddress お届け先。
+   * @param orderItems 注文アイテムのリスト。
+   * @return 確定した注文。
+   */
+  public static Order place(UUID buyerId, ShipTo shipToAddress, List<OrderItem> orderItems) {
+    return new Order(UuidGenerator.generate(), buyerId, shipToAddress, orderItems);
   }
 }

@@ -114,7 +114,7 @@ public class DisplayItemApplicationServiceTest {
   @Test
   void testGetBrands_正常系_リポジトリのgetAllを1回呼出す() {
     // Arrange
-    List<DisplayItemBrand> brands = List.of(new DisplayItemBrand("dummy"));
+    List<DisplayItemBrand> brands = List.of(DisplayItemTestFactory.createBrand("dummy"));
     when(this.displayItemBrandRepository.getAll()).thenReturn(brands);
 
     // Act
@@ -127,7 +127,8 @@ public class DisplayItemApplicationServiceTest {
   @Test
   void testGetCategories_正常系_リポジトリのgetAllを1回呼出す() {
     // Arrange
-    List<DisplayItemCategory> categories = List.of(new DisplayItemCategory("dummy"));
+    List<DisplayItemCategory> categories =
+        List.of(DisplayItemTestFactory.createCategory("dummy"));
     when(this.displayItemCategoryRepository.getAll()).thenReturn(categories);
 
     // Act
@@ -138,15 +139,7 @@ public class DisplayItemApplicationServiceTest {
   }
 
   private DisplayItem createDisplayItem(UUID id) {
-    UUID defaultDisplayItemBrandId = UUID.randomUUID();
-    UUID defaultDisplayItemCategoryId = UUID.randomUUID();
-    String defaultDescription = "Description.";
-    String defaultName = "Name";
-    BigDecimal defaultPrice = BigDecimal.valueOf(100_000_000L);
-    String defaultProductCode = "C000000001";
-    boolean defaultIsDeleted = false;
-
-    return new DisplayItem(id, defaultName, defaultDescription, defaultPrice, defaultProductCode,
-        defaultDisplayItemCategoryId, defaultDisplayItemBrandId, defaultIsDeleted);
+    return DisplayItemTestFactory.createDisplayItem(id, "Name", BigDecimal.valueOf(100_000_000L),
+        List.of());
   }
 }

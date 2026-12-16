@@ -1,45 +1,22 @@
 package com.dressca.applicationmodules.catalogmanagement.entity;
 
 import java.util.UUID;
-import lombok.Data;
-import lombok.NonNull;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /**
  * カタログアイテムアセットのエンティティです。
+ * カタログアイテムの一部として DB から復元します。
  */
-@Data
+@Getter
+@ToString
+@EqualsAndHashCode
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class CatalogItemAsset {
   private UUID id;
   private UUID catalogItemId;
   private String assetCode;
-
-  /**
-   * {@link CatalogItemAsset} クラスのインスタンスを初期化します。
-   */
-  public CatalogItemAsset() {
-  }
-
-  /**
-   * {@link CatalogItemAsset} クラスのインスタンスを初期化します。
-   *
-   * @param catalogItemId カタログアイテム ID 。
-   * @param assetCode アセットコード 。
-   */
-  public CatalogItemAsset(UUID catalogItemId, @NonNull String assetCode) {
-    this.catalogItemId = catalogItemId;
-    this.assetCode = assetCode;
-  }
-
-  /**
-   * {@link CatalogItemAsset} クラスのインスタンスを初期化します。
-   *
-   * @param id ID 。
-   * @param catalogItemId カタログアイテム ID 。
-   * @param assetCode アセットコード。
-   */
-  public CatalogItemAsset(UUID id, UUID catalogItemId, @NonNull String assetCode) {
-    this.id = id;
-    this.catalogItemId = catalogItemId;
-    this.assetCode = assetCode;
-  }
 }
