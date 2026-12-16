@@ -40,6 +40,7 @@ import org.junit.jupiter.api.function.Executable;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
@@ -443,11 +444,7 @@ public class ShoppingApplicationServiceTest {
     basket.addItem(itemId1, BigDecimal.valueOf(1000), 1);
     basket.addItem(itemId2, BigDecimal.valueOf(2000), 1);
     when(this.basketRepository.findByBuyerId(dummyBuyerId)).thenReturn(Optional.of(basket));
-    List<DisplayItem> items = List.of(
-        DisplayItemTestFactory.createDisplayItem(itemId1, "name1", BigDecimal.valueOf(1000),
-            List.of()),
-        DisplayItemTestFactory.createDisplayItem(itemId2, "name2", BigDecimal.valueOf(2000),
-            List.of()));
+    List<DisplayItem> items = List.of(createDisplayItem(itemId1), createDisplayItem(itemId2));
     List<UUID> displayItemIds = List.of(itemId1, itemId2);
     when(this.displayItemRepository.findByDisplayItemIdInIncludingDeleted(displayItemIds))
         .thenReturn(items);
@@ -557,8 +554,9 @@ public class ShoppingApplicationServiceTest {
     // モックの設定
     Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(100_000_000), 1);
-    DisplayItem displayItem = createDisplayItem(displayItemId,
-        List.of(DisplayItemTestFactory.createAsset(displayItemId, assetCode)));
+    DisplayItem displayItem = createDisplayItem(displayItemId);
+    ReflectionTestUtils.setField(displayItem, "assets",
+        List.of(createDisplayItemAsset(displayItemId, assetCode)));
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemRepository.findByDisplayItemIdIn(List.of(displayItemId)))
         .thenReturn(List.of(displayItem));
@@ -665,12 +663,24 @@ public class ShoppingApplicationServiceTest {
   }
 
   private DisplayItem createDisplayItem(UUID id) {
-    return createDisplayItem(id, List.of());
+    // 陳列品は DB からの復元でのみ生成するため、 MyBatis と同様にフィールドへ値を設定する
+    DisplayItem displayItem = BeanUtils.instantiateClass(DisplayItem.class);
+    ReflectionTestUtils.setField(displayItem, "id", id);
+    ReflectionTestUtils.setField(displayItem, "name", "Name");
+    ReflectionTestUtils.setField(displayItem, "description", "Description.");
+    ReflectionTestUtils.setField(displayItem, "price", BigDecimal.valueOf(100_000_000L));
+    ReflectionTestUtils.setField(displayItem, "productCode", "C000000001");
+    ReflectionTestUtils.setField(displayItem, "displayItemCategoryId", UUID.randomUUID());
+    ReflectionTestUtils.setField(displayItem, "displayItemBrandId", UUID.randomUUID());
+    return displayItem;
   }
 
-  private DisplayItem createDisplayItem(UUID id, List<DisplayItemAsset> assets) {
-    return DisplayItemTestFactory.createDisplayItem(id, "Name", BigDecimal.valueOf(100_000_000L),
-        assets);
+  private DisplayItemAsset createDisplayItemAsset(UUID displayItemId, String assetCode) {
+    DisplayItemAsset asset = BeanUtils.instantiateClass(DisplayItemAsset.class);
+    ReflectionTestUtils.setField(asset, "id", UUID.randomUUID());
+    ReflectionTestUtils.setField(asset, "displayItemId", displayItemId);
+    ReflectionTestUtils.setField(asset, "assetCode", assetCode);
+    return asset;
   }
 
 }

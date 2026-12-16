@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
@@ -31,6 +32,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * {@link DisplayItemApplicationService}の動作をテストするクラスです。
@@ -114,7 +116,7 @@ public class DisplayItemApplicationServiceTest {
   @Test
   void testGetBrands_正常系_リポジトリのgetAllを1回呼出す() {
     // Arrange
-    List<DisplayItemBrand> brands = List.of(DisplayItemTestFactory.createBrand("dummy"));
+    List<DisplayItemBrand> brands = List.of(createBrand("dummy"));
     when(this.displayItemBrandRepository.getAll()).thenReturn(brands);
 
     // Act
@@ -127,8 +129,7 @@ public class DisplayItemApplicationServiceTest {
   @Test
   void testGetCategories_正常系_リポジトリのgetAllを1回呼出す() {
     // Arrange
-    List<DisplayItemCategory> categories =
-        List.of(DisplayItemTestFactory.createCategory("dummy"));
+    List<DisplayItemCategory> categories = List.of(createCategory("dummy"));
     when(this.displayItemCategoryRepository.getAll()).thenReturn(categories);
 
     // Act
@@ -139,7 +140,29 @@ public class DisplayItemApplicationServiceTest {
   }
 
   private DisplayItem createDisplayItem(UUID id) {
-    return DisplayItemTestFactory.createDisplayItem(id, "Name", BigDecimal.valueOf(100_000_000L),
-        List.of());
+    // 陳列品は DB からの復元でのみ生成するため、 MyBatis と同様にフィールドへ値を設定する
+    DisplayItem displayItem = BeanUtils.instantiateClass(DisplayItem.class);
+    ReflectionTestUtils.setField(displayItem, "id", id);
+    ReflectionTestUtils.setField(displayItem, "name", "Name");
+    ReflectionTestUtils.setField(displayItem, "description", "Description.");
+    ReflectionTestUtils.setField(displayItem, "price", BigDecimal.valueOf(100_000_000L));
+    ReflectionTestUtils.setField(displayItem, "productCode", "C000000001");
+    ReflectionTestUtils.setField(displayItem, "displayItemCategoryId", UUID.randomUUID());
+    ReflectionTestUtils.setField(displayItem, "displayItemBrandId", UUID.randomUUID());
+    return displayItem;
+  }
+
+  private DisplayItemBrand createBrand(String name) {
+    DisplayItemBrand brand = BeanUtils.instantiateClass(DisplayItemBrand.class);
+    ReflectionTestUtils.setField(brand, "id", UUID.randomUUID());
+    ReflectionTestUtils.setField(brand, "name", name);
+    return brand;
+  }
+
+  private DisplayItemCategory createCategory(String name) {
+    DisplayItemCategory category = BeanUtils.instantiateClass(DisplayItemCategory.class);
+    ReflectionTestUtils.setField(category, "id", UUID.randomUUID());
+    ReflectionTestUtils.setField(category, "name", name);
+    return category;
   }
 }
