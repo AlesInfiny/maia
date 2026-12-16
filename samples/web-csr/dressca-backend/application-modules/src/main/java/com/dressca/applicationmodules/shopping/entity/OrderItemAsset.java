@@ -1,5 +1,6 @@
 package com.dressca.applicationmodules.shopping.entity;
 
+import com.dressca.systemcommon.util.UuidGenerator;
 import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
@@ -16,6 +17,7 @@ import lombok.ToString;
 @EqualsAndHashCode
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class OrderItemAsset {
+  @NonNull
   private UUID id;
   @NonNull
   private String assetCode;
@@ -23,7 +25,8 @@ public class OrderItemAsset {
   private UUID orderItemId;
   private OrderItem orderItem;
 
-  private OrderItemAsset(@NonNull String assetCode, @NonNull UUID orderItemId) {
+  private OrderItemAsset(@NonNull UUID id, @NonNull String assetCode, @NonNull UUID orderItemId) {
+    this.id = id;
     this.assetCode = assetCode;
     this.orderItemId = orderItemId;
   }
@@ -36,6 +39,6 @@ public class OrderItemAsset {
    * @return 注文アイテムアセット。
    */
   public static OrderItemAsset createFor(String assetCode, UUID orderItemId) {
-    return new OrderItemAsset(assetCode, orderItemId);
+    return new OrderItemAsset(UuidGenerator.generate(), assetCode, orderItemId);
   }
 }
