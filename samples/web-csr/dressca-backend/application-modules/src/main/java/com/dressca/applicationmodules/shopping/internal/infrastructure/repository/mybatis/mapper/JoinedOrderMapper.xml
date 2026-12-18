@@ -23,6 +23,7 @@
       ORDER_ITEMS.ORDERED_PRODUCT_CODE AS ORDER_ITEMS_ORDERED_PRODUCT_CODE,
       ORDER_ITEMS.UNIT_PRICE AS ORDER_ITEMS_UNIT_PRICE,
       ORDER_ITEMS.QUANTITY AS ORDER_ITEMS_QUANTITY,
+      ORDER_ITEMS.ORDER_ID AS ORDER_ITEMS_ORDER_ID,
       ASSETS.ID AS ORDER_ITEMS_ASSET_ID,
       ASSETS.ASSET_CODE AS ORDER_ITEMS_ASSET_CODE
     FROM ORDERS
@@ -66,6 +67,7 @@
     <id property="id" column="ID" jdbcType="OTHER" typeHandler="com.dressca.applicationmodules.shared.mybatis.UuidTypeHandler"/>
     <result property="unitPrice" column="UNIT_PRICE"/>
     <result property="quantity" column="QUANTITY"/>
+    <result property="orderId" column="ORDER_ID" jdbcType="OTHER" typeHandler="com.dressca.applicationmodules.shared.mybatis.UuidTypeHandler"/>
     <association property="itemOrdered" javaType="com.dressca.applicationmodules.shopping.valueobject.DisplayItemOrdered" resultMap="displayItemOrderedResultMap"/>
     <collection property="assets" ofType="com.dressca.applicationmodules.shopping.entity.OrderItemAsset" resultMap="orderItemAssetsResultMap" />
   </resultMap>
@@ -79,6 +81,7 @@
   <resultMap id="orderItemAssetsResultMap" type="com.dressca.applicationmodules.shopping.entity.OrderItemAsset">
     <id property="id" column="ASSET_ID" jdbcType="OTHER" typeHandler="com.dressca.applicationmodules.shared.mybatis.UuidTypeHandler"/>
     <result property="assetCode" column="ASSET_CODE"/>
+    <result property="orderItemId" column="ID" jdbcType="OTHER" typeHandler="com.dressca.applicationmodules.shared.mybatis.UuidTypeHandler"/>
   </resultMap>
 
   <select id="findById" resultMap="ordersIncludeItemResultMap">

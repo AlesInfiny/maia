@@ -162,7 +162,6 @@ public class CatalogApplicationService {
 
     CatalogItem item = CatalogItem.createCatalogItemForRegistration(name, description, price,
         productCode, catalogCategoryId, catalogBrandId, false);
-    item.setRowVersion(OffsetDateTime.now());
     return this.catalogRepository.add(item);
   }
 
@@ -240,10 +239,9 @@ public class CatalogApplicationService {
       throw new CatalogBrandNotFoundException(catalogBrandId);
     }
 
-    CatalogItem item = new CatalogItem(id, name, description, price, productCode, catalogCategoryId,
-        catalogBrandId, isDeleted);
-    // 変更前の行バージョンを、変更対象のカタログアイテムに追加
-    item.setRowVersion(rowVersion);
+    // 楽観ロックの判定のため、変更前の行バージョンを指定する
+    CatalogItem item = CatalogItem.createCatalogItemForUpdate(id, name, description, price,
+        productCode, catalogCategoryId, catalogBrandId, isDeleted, rowVersion);
 
     int updateRowCount = this.catalogRepository.update(item);
     if (updateRowCount == 0) {

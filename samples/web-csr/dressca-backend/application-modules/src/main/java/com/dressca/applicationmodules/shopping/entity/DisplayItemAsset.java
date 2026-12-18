@@ -1,31 +1,24 @@
 package com.dressca.applicationmodules.shopping.entity;
 
 import java.util.UUID;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+import lombok.ToString;
 
 /**
  * 陳列品アセットのエンティティです。
+ * 参照専用のため、 DB からの復元でのみ生成します。
  */
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter
+@ToString
+@EqualsAndHashCode
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class DisplayItemAsset {
   private UUID id;
   private UUID displayItemId;
   @NonNull
   private String assetCode;
-
-  /**
-   * {@link DisplayItemAsset} クラスのインスタンスを初期化します。
-   *
-   * @param displayItemId 陳列品 ID 。
-   * @param assetCode アセットコード 。
-   */
-  public DisplayItemAsset(UUID displayItemId, @NonNull String assetCode) {
-    this.displayItemId = displayItemId;
-    this.assetCode = assetCode;
-  }
 }

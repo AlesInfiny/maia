@@ -56,11 +56,10 @@ public class OrderApplicationServiceTest {
   @Test
   void testGetOrder_正常系_注文リポジトリから取得した情報と指定した購入者IDが合致する場合注文情報を取得できる() throws Exception {
     // Arrange
-    UUID orderId = UUID.randomUUID();
     UUID buyerId = UUID.randomUUID();
     ShipTo shipToAddress = createDefaultShipTo();
-    Order order = new Order(buyerId, shipToAddress, createDefaultOrderItems());
-    order.setId(orderId);
+    Order order = Order.place(buyerId, shipToAddress, createDefaultOrderItems());
+    UUID orderId = order.getId();
 
     when(this.orderRepository.findById(orderId)).thenReturn(Optional.of(order));
 
@@ -74,11 +73,10 @@ public class OrderApplicationServiceTest {
   @Test
   void testGetOrder_異常系_注文リポジトリから取得した情報と指定した購入者IDが異なる場合例外になる() {
     // Arrange
-    UUID orderId = UUID.randomUUID();
     UUID buyerId = UUID.randomUUID();
     ShipTo shipToAddress = createDefaultShipTo();
-    Order order = new Order(buyerId, shipToAddress, createDefaultOrderItems());
-    order.setId(orderId);
+    Order order = Order.place(buyerId, shipToAddress, createDefaultOrderItems());
+    UUID orderId = order.getId();
 
     when(this.orderRepository.findById(orderId)).thenReturn(Optional.of(order));
 
@@ -123,8 +121,8 @@ public class OrderApplicationServiceTest {
     String productName = "ダミー商品1";
     String productCode = "C000000001";
 
-    return List
-        .of(new OrderItem(new DisplayItemOrdered(UUID.randomUUID(), productName, productCode),
+    return List.of(
+        OrderItem.createFor(new DisplayItemOrdered(UUID.randomUUID(), productName, productCode),
             BigDecimal.valueOf(100_000_000L), 1));
   }
 }

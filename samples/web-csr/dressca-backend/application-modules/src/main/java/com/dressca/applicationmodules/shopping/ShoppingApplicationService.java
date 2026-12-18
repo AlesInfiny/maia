@@ -105,12 +105,7 @@ public class ShoppingApplicationService {
       throw new DisplayItemInBasketNotFoundException(basket.getId(), notExistsInBasketDisplayIds);
     }
 
-    for (BasketItem item : basket.getItems()) {
-      Integer quantity = quantities.get(item.getDisplayItemId());
-      if (quantity != null) {
-        item.setQuantity(quantity);
-      }
-    }
+    quantities.forEach(basket::changeQuantity);
 
     basket.removeEmptyItems();
     this.basketRepository.update(basket);
@@ -135,12 +130,12 @@ public class ShoppingApplicationService {
       throw new DisplayItemNotFoundException(displayItemId);
     }
 
-    BasketItem basketItem =
-        basket.getItems().stream().filter(item -> item.getDisplayItemId().equals(displayItemId))
-            .findFirst().orElseThrow(() -> new DisplayItemInBasketNotFoundException(basket.getId(),
-                Collections.singletonList(displayItemId)));
+    if (!basket.isInDisplayItem(displayItemId)) {
+      throw new DisplayItemInBasketNotFoundException(basket.getId(),
+          Collections.singletonList(displayItemId));
+    }
 
-    basketItem.setQuantity(0);
+    basket.changeQuantity(displayItemId, 0);
     basket.removeEmptyItems();
     this.basketRepository.update(basket);
   }
@@ -192,10 +187,8 @@ public class ShoppingApplicationService {
     List<OrderItem> orderItems = basket.getItems().stream()
         .map(basketItems -> this.mapToOrderItem(basketItems, displayItems))
         .collect(Collectors.toList());
-    Order order = new Order(basket.getBuyerId(), shipToAddress, orderItems);
-    UUID orderId = order.getId();
-    orderItems.forEach(item -> item.setOrderId(orderId));
-    order = this.orderRepository.add(order);
+    Order order =
+        this.orderRepository.add(Order.place(basket.getBuyerId(), shipToAddress, orderItems));
     this.basketRepository.remove(basket);
     return order;
   }
@@ -221,7 +214,7 @@ public class ShoppingApplicationService {
    * @return 買い物かご。
    */
   private Basket createBasket(UUID buyerId) {
-    Basket basket = new Basket(buyerId);
+    Basket basket = Basket.createFor(buyerId);
     return this.basketRepository.add(basket);
   }
 
@@ -239,9 +232,9 @@ public class ShoppingApplicationService {
     DisplayItemOrdered itemOrdered = new DisplayItemOrdered(displayItem.getId(),
         displayItem.getName(), displayItem.getProductCode());
     OrderItem orderItem =
-        new OrderItem(itemOrdered, basketItem.getUnitPrice(), basketItem.getQuantity());
+        OrderItem.createFor(itemOrdered, basketItem.getUnitPrice(), basketItem.getQuantity());
     List<OrderItemAsset> orderItemAssets = displayItem.getAssets().stream()
-        .map(asset -> new OrderItemAsset(asset.getAssetCode(), orderItem.getId()))
+        .map(asset -> OrderItemAsset.createFor(asset.getAssetCode(), orderItem.getId()))
         .collect(Collectors.toList());
     orderItem.addAsset(orderItemAssets);
 

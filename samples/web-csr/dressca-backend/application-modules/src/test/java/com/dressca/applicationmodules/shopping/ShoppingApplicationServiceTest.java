@@ -40,6 +40,7 @@ import org.junit.jupiter.api.function.Executable;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
@@ -47,6 +48,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * {@link ShoppingApplicationService}の動作をテストするクラスです。
@@ -91,7 +93,7 @@ public class ShoppingApplicationServiceTest {
     // なし
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     DisplayItem displayItem = createDisplayItem(displayItemId);
     List<UUID> displayItemIds = List.of(displayItemId);
@@ -121,7 +123,7 @@ public class ShoppingApplicationServiceTest {
     BigDecimal price = BigDecimal.valueOf(1000);
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, price, 1);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     DisplayItem displayItem = createDisplayItem(displayItemId);
@@ -153,7 +155,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     List<UUID> displayItemIds = List.of(displayItemId);
     when(this.displayItemDomainService.existAll(displayItemIds)).thenReturn(false);
@@ -179,7 +181,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(1000), 100);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     List<UUID> displayItemIds = List.of(displayItemId);
@@ -209,7 +211,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(1000), 100);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     List<UUID> displayItemIds = List.of(displayItemId);
@@ -245,7 +247,7 @@ public class ShoppingApplicationServiceTest {
     int untouchedQuantity = 200;
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(targetDisplayItemId, BigDecimal.valueOf(1000), 100);
     basket.addItem(untouchedDisplayItemId, BigDecimal.valueOf(2000), untouchedQuantity);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
@@ -279,7 +281,7 @@ public class ShoppingApplicationServiceTest {
     UUID deletedDisplayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     DisplayItem deletedDisplayItem = createDisplayItem(deletedDisplayItemId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     List<UUID> displayItemIds = List.of(deletedDisplayItemId);
@@ -310,7 +312,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(UUID.randomUUID(), BigDecimal.valueOf(1000), 100);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     List<UUID> displayItemIds = List.of(displayItemId);
@@ -339,7 +341,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(1000), 100);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemDomainService.existDisplayItemIncludingDeleted(displayItemId))
@@ -364,7 +366,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(1000), 100);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemDomainService.existDisplayItemIncludingDeleted(displayItemId))
@@ -391,7 +393,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemDomainService.existDisplayItemIncludingDeleted(displayItemId))
         .thenReturn(false);
@@ -414,7 +416,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(UUID.randomUUID(), buyerId);
+    Basket basket = Basket.createFor(buyerId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemDomainService.existDisplayItemIncludingDeleted(displayItemId))
         .thenReturn(true);
@@ -436,17 +438,13 @@ public class ShoppingApplicationServiceTest {
     UUID dummyBuyerId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(dummyBuyerId);
+    Basket basket = Basket.createFor(dummyBuyerId);
     UUID itemId1 = UUID.randomUUID();
     UUID itemId2 = UUID.randomUUID();
     basket.addItem(itemId1, BigDecimal.valueOf(1000), 1);
     basket.addItem(itemId2, BigDecimal.valueOf(2000), 1);
     when(this.basketRepository.findByBuyerId(dummyBuyerId)).thenReturn(Optional.of(basket));
-    List<DisplayItem> items = List.of(
-        new DisplayItem(itemId1, "name1", "desc1", BigDecimal.valueOf(1000), "code1",
-            UUID.randomUUID(), UUID.randomUUID(), false),
-        new DisplayItem(itemId2, "name2", "desc2", BigDecimal.valueOf(2000), "code2",
-            UUID.randomUUID(), UUID.randomUUID(), false));
+    List<DisplayItem> items = List.of(createDisplayItem(itemId1), createDisplayItem(itemId2));
     List<UUID> displayItemIds = List.of(itemId1, itemId2);
     when(this.displayItemRepository.findByDisplayItemIdInIncludingDeleted(displayItemIds))
         .thenReturn(items);
@@ -471,7 +469,7 @@ public class ShoppingApplicationServiceTest {
     UUID buyerId = UUID.randomUUID();
 
     // モックの設定
-    Basket createdBasket = new Basket(buyerId);
+    Basket createdBasket = Basket.createFor(buyerId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.empty());
     when(this.basketRepository.add(any())).thenReturn(createdBasket);
 
@@ -493,7 +491,7 @@ public class ShoppingApplicationServiceTest {
     UUID buyerId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(buyerId);
+    Basket basket = Basket.createFor(buyerId);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
 
     // Act
@@ -524,12 +522,12 @@ public class ShoppingApplicationServiceTest {
   void testCheckout_正常系_注文リポジトリのAddを1回呼出す() throws Exception {
     // Arrange
     UUID buyerId = UUID.randomUUID();
-    Basket basket = new Basket(buyerId);
+    Basket basket = Basket.createFor(buyerId);
     UUID displayItemId = UUID.randomUUID();
     basket.addItem(displayItemId, BigDecimal.valueOf(100_000_000), 1);
     ShipTo shipToAddress = createDefaultShipTo();
     List<DisplayItem> displayItems = List.of(createDisplayItem(displayItemId));
-    Order order = new Order(buyerId, shipToAddress, createDefaultOrderItems());
+    Order order = Order.place(buyerId, shipToAddress, createDefaultOrderItems());
 
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemRepository.findByDisplayItemIdIn(List.of(displayItemId)))
@@ -554,16 +552,17 @@ public class ShoppingApplicationServiceTest {
     String assetCode = "b52dc7f712d94ca5812dd995bf926c04";
 
     // モックの設定
-    Basket basket = new Basket(buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(100_000_000), 1);
     DisplayItem displayItem = createDisplayItem(displayItemId);
-    displayItem.setAssets(List.of(new DisplayItemAsset(displayItemId, assetCode)));
+    ReflectionTestUtils.setField(displayItem, "assets",
+        List.of(createDisplayItemAsset(displayItemId, assetCode)));
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemRepository.findByDisplayItemIdIn(List.of(displayItemId)))
         .thenReturn(List.of(displayItem));
     ShipTo shipToAddress = createDefaultShipTo();
     when(this.orderRepository.add(any()))
-        .thenReturn(new Order(buyerId, shipToAddress, createDefaultOrderItems()));
+        .thenReturn(Order.place(buyerId, shipToAddress, createDefaultOrderItems()));
 
     // Act
     // テストメソッドの実行
@@ -584,7 +583,7 @@ public class ShoppingApplicationServiceTest {
   void testCheckout_異常系_指定した買い物かごが空の場合は業務例外が発生する() {
     // Arrange
     UUID buyerId = UUID.randomUUID();
-    Basket basket = new Basket(buyerId);
+    Basket basket = Basket.createFor(buyerId);
     ShipTo shipToAddress = createDefaultShipTo();
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
 
@@ -599,8 +598,8 @@ public class ShoppingApplicationServiceTest {
   void testCheckout_異常系_買い物かごアイテムがnullの場合は業務例外が発生する() {
     // Arrange
     UUID buyerId = UUID.randomUUID();
-    Basket basket = new Basket(buyerId);
-    basket.setItems(null);
+    Basket basket = Basket.createFor(buyerId);
+    ReflectionTestUtils.setField(basket, "items", null);
     ShipTo shipToAddress = createDefaultShipTo();
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
 
@@ -619,7 +618,7 @@ public class ShoppingApplicationServiceTest {
     UUID displayItemId = UUID.randomUUID();
 
     // モックの設定
-    Basket basket = new Basket(buyerId);
+    Basket basket = Basket.createFor(buyerId);
     basket.addItem(displayItemId, BigDecimal.valueOf(100_000_000), 1);
     when(this.basketRepository.findByBuyerId(buyerId)).thenReturn(Optional.of(basket));
     when(this.displayItemRepository.findByDisplayItemIdIn(List.of(displayItemId)))
@@ -658,20 +657,30 @@ public class ShoppingApplicationServiceTest {
     String productName = "ダミー商品1";
     String productCode = "C000000001";
 
-    return List
-        .of(new OrderItem(new DisplayItemOrdered(UUID.randomUUID(), productName, productCode),
+    return List.of(
+        OrderItem.createFor(new DisplayItemOrdered(UUID.randomUUID(), productName, productCode),
             BigDecimal.valueOf(100_000_000L), 1));
   }
 
   private DisplayItem createDisplayItem(UUID id) {
-    String defaultDescription = "Description.";
-    String defaultName = "Name";
-    BigDecimal defaultPrice = BigDecimal.valueOf(100_000_000L);
-    String defaultProductCode = "C000000001";
-    boolean defaultIsDeleted = false;
+    // 陳列品は DB からの復元でのみ生成するため、 MyBatis と同様にフィールドへ値を設定する
+    DisplayItem displayItem = BeanUtils.instantiateClass(DisplayItem.class);
+    ReflectionTestUtils.setField(displayItem, "id", id);
+    ReflectionTestUtils.setField(displayItem, "name", "Name");
+    ReflectionTestUtils.setField(displayItem, "description", "Description.");
+    ReflectionTestUtils.setField(displayItem, "price", BigDecimal.valueOf(100_000_000L));
+    ReflectionTestUtils.setField(displayItem, "productCode", "C000000001");
+    ReflectionTestUtils.setField(displayItem, "displayItemCategoryId", UUID.randomUUID());
+    ReflectionTestUtils.setField(displayItem, "displayItemBrandId", UUID.randomUUID());
+    return displayItem;
+  }
 
-    return new DisplayItem(id, defaultName, defaultDescription, defaultPrice, defaultProductCode,
-        UUID.randomUUID(), UUID.randomUUID(), defaultIsDeleted);
+  private DisplayItemAsset createDisplayItemAsset(UUID displayItemId, String assetCode) {
+    DisplayItemAsset asset = BeanUtils.instantiateClass(DisplayItemAsset.class);
+    ReflectionTestUtils.setField(asset, "id", UUID.randomUUID());
+    ReflectionTestUtils.setField(asset, "displayItemId", displayItemId);
+    ReflectionTestUtils.setField(asset, "assetCode", assetCode);
+    return asset;
   }
 
 }

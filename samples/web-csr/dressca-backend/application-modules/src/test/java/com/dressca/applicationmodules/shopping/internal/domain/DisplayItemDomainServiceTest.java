@@ -16,11 +16,13 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.BeanUtils;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * {@link DisplayItemDomainService}の動作をテストするクラスです。
@@ -164,13 +166,15 @@ public class DisplayItemDomainServiceTest {
   }
 
   private DisplayItem createDisplayItem(UUID id) {
-    String defaultDescription = "Description.";
-    String defaultName = "Name";
-    BigDecimal defaultPrice = BigDecimal.valueOf(100_000_000L);
-    String defaultProductCode = "C000000001";
-    boolean defaultIsDeleted = false;
-
-    return new DisplayItem(id, defaultName, defaultDescription, defaultPrice, defaultProductCode,
-        UUID.randomUUID(), UUID.randomUUID(), defaultIsDeleted);
+    // 陳列品は DB からの復元でのみ生成するため、 MyBatis と同様にフィールドへ値を設定する
+    DisplayItem displayItem = BeanUtils.instantiateClass(DisplayItem.class);
+    ReflectionTestUtils.setField(displayItem, "id", id);
+    ReflectionTestUtils.setField(displayItem, "name", "Name");
+    ReflectionTestUtils.setField(displayItem, "description", "Description.");
+    ReflectionTestUtils.setField(displayItem, "price", BigDecimal.valueOf(100_000_000L));
+    ReflectionTestUtils.setField(displayItem, "productCode", "C000000001");
+    ReflectionTestUtils.setField(displayItem, "displayItemCategoryId", UUID.randomUUID());
+    ReflectionTestUtils.setField(displayItem, "displayItemBrandId", UUID.randomUUID());
+    return displayItem;
   }
 }
