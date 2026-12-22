@@ -1,12 +1,12 @@
 ext {
     // -- PLUGINS
-    springBootVersion = "4.2.0"
+    springBootVersion = "4.2.1"
     springDependencyManagementVersion = "1.1.7"
     springdocOpenapiGradlePluginVersion = "1.9.0"
     spotbugsVersion = "6.5.15"
 
     // -- DEPENDENCIES
-    springdocOpenapiVersion = "3.2.1"
+    springdocOpenapiVersion = "3.3.0"
 
     // -- GRADLE PLUGIN TOOLS
     checkstyleToolVersion = "14.5.0"
