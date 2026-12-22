@@ -3,7 +3,6 @@ package com.dressca.batch.job.catalog;
 import com.dressca.applicationmodules.catalogmanagement.entity.CatalogItem;
 import org.jspecify.annotations.NonNull;
 import org.springframework.batch.infrastructure.item.ItemProcessor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Component;
 
 /**
@@ -19,9 +18,7 @@ public class CatalogItemProcessor implements ItemProcessor<CatalogItem, CatalogI
     if (name.length() > 10) {
       name = name.substring(0, 10);
     }
-    CatalogItem renamed = new CatalogItem();
-    BeanUtils.copyProperties(catalogItem, renamed);
-    renamed.setName(name);
-    return renamed;
+    catalogItem.changeName(name);
+    return catalogItem;
   }
 }

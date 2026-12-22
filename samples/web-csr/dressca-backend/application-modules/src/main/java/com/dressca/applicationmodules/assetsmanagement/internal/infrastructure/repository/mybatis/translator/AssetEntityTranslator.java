@@ -2,7 +2,6 @@ package com.dressca.applicationmodules.assetsmanagement.internal.infrastructure.
 
 import com.dressca.applicationmodules.assetsmanagement.entity.Asset;
 import com.dressca.applicationmodules.assetsmanagement.internal.infrastructure.repository.mybatis.generated.entity.AssetEntity;
-import org.springframework.beans.BeanUtils;
 
 /**
  * アセット管理コンテキストにおいて、テーブルエンティティとエンティティを相互に変換するクラスです。
@@ -16,8 +15,6 @@ public class AssetEntityTranslator {
    * @return {@link Asset} オブジェクト。
    */
   public static Asset assetEntityTranslate(AssetEntity entity) {
-    Asset asset = new Asset();
-    BeanUtils.copyProperties(entity, asset);
-    return asset;
+    return Asset.reconstruct(entity.getId(), entity.getAssetCode(), entity.getAssetType());
   }
 }

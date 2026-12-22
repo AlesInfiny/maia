@@ -645,7 +645,7 @@ public class CatalogApplicationServiceTest {
   @Test
   void testGetBrands_正常系_リポジトリのgetAllを1回呼出す() {
     // Arrange
-    List<CatalogBrand> brands = List.of(new CatalogBrand("dummy"));
+    List<CatalogBrand> brands = List.of(CatalogBrand.reconstruct(UUID.randomUUID(), "dummy"));
     when(this.brandRepository.getAll()).thenReturn(brands);
 
     // Act
@@ -658,7 +658,8 @@ public class CatalogApplicationServiceTest {
   @Test
   void testGetCategories_正常系_リポジトリのgetAllを1回呼出す() {
     // Arrange
-    List<CatalogCategory> catalogCategories = List.of(new CatalogCategory("dummy"));
+    List<CatalogCategory> catalogCategories =
+        List.of(CatalogCategory.reconstruct(UUID.randomUUID(), "dummy"));
     when(this.categoryRepository.getAll()).thenReturn(catalogCategories);
 
     // Act
@@ -682,9 +683,8 @@ public class CatalogApplicationServiceTest {
     String defaultProductCode = "C000000001";
     boolean defaultIsDeleted = false;
 
-    CatalogItem catalogItem = new CatalogItem(id, defaultName, defaultDescription, defaultPrice,
-        defaultProductCode, defaultCatalogBrandId, defaultCatalogCategoryId, defaultIsDeleted);
-    // catalogItem.setId(id);
-    return catalogItem;
+    return CatalogItem.createCatalogItemForUpdate(id, defaultName, defaultDescription, defaultPrice,
+        defaultProductCode, defaultCatalogBrandId, defaultCatalogCategoryId, defaultIsDeleted,
+        OffsetDateTime.now());
   }
 }

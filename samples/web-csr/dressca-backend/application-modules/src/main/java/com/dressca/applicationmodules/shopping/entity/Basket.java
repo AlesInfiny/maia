@@ -9,40 +9,40 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+import lombok.ToString;
 
 /**
  * 買い物かごの情報を表現するエンティティです。
  */
-@Data
-@NoArgsConstructor
+@Getter
+@ToString
+@EqualsAndHashCode
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Basket {
+  @NonNull
   private UUID id;
   private List<BasketItem> items = new ArrayList<>();
   @NonNull
   private UUID buyerId;
 
-  /**
-   * 購入者 ID を指定して、 {@link Basket} クラスのインスタンスを初期化します。
-   *
-   * @param buyerId 購入者 ID 。
-   */
-  public Basket(@NonNull UUID buyerId) {
-    this.id = UuidGenerator.generate();
+  private Basket(@NonNull UUID id, @NonNull UUID buyerId) {
+    this.id = id;
     this.buyerId = buyerId;
   }
 
   /**
-   * 買い物かご ID と購入者 ID を指定して、 {@link Basket} クラスのインスタンスを初期化します。
+   * 購入者の買い物かごを新しく作成します。
    *
-   * @param id 買い物かご ID 。
    * @param buyerId 購入者 ID 。
+   * @return 空の買い物かご。
    */
-  public Basket(UUID id, @NonNull UUID buyerId) {
-    this.id = id;
-    this.buyerId = buyerId;
+  public static Basket createFor(UUID buyerId) {
+    return new Basket(UuidGenerator.generate(), buyerId);
   }
 
   /**
@@ -56,8 +56,22 @@ public class Basket {
     Optional<BasketItem> existingItem = this.items.stream()
         .filter(item -> item.getDisplayItemId().equals(displayItemId)).findFirst();
 
-    existingItem.ifPresentOrElse(item -> item.addQuantity(quantity), () -> this.items
-        .add(new BasketItem(UuidGenerator.generate(), id, displayItemId, unitPrice, quantity)));
+    existingItem.ifPresentOrElse(item -> item.addQuantity(quantity),
+        () -> this.items.add(BasketItem.createFor(this.id, displayItemId, unitPrice, quantity)));
+  }
+
+  /**
+   * 買い物かごに入っている陳列品の数量を変更します。
+   *
+   * @param displayItemId 陳列品 ID 。
+   * @param quantity 変更後の数量。
+   * @throws IllegalArgumentException 買い物かごに存在しない陳列品が指定された場合。
+   */
+  public void changeQuantity(UUID displayItemId, int quantity) {
+    BasketItem target = this.items.stream()
+        .filter(item -> item.getDisplayItemId().equals(displayItemId)).findFirst()
+        .orElseThrow(() -> new IllegalArgumentException("指定した陳列品が買い物かごに存在しません。"));
+    target.changeQuantity(quantity);
   }
 
   /**

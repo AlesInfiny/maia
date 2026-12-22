@@ -10,7 +10,8 @@
       PRICE,
       PRODUCT_CODE,
       CATALOG_CATEGORY_ID,
-      CATALOG_BRAND_ID
+      CATALOG_BRAND_ID,
+      ROW_VERSION
     FROM CATALOG_ITEMS
   </sql>
 
@@ -25,7 +26,7 @@
       CATALOG_ITEMS.CATALOG_BRAND_ID,
       CATALOG_ITEMS.ROW_VERSION,
       CATALOG_ITEMS.IS_DELETED,
-      ASSETS.ID,
+      ASSETS.ID AS ASSET_ID,
       ASSETS.CATALOG_ITEM_ID,
       ASSETS.ASSET_CODE
     FROM CATALOG_ITEMS
@@ -48,6 +49,7 @@
   </resultMap>
 
   <resultMap id="assetsResultMap" type="com.dressca.applicationmodules.catalogmanagement.entity.CatalogItemAsset">
+    <id property="id" column="ASSET_ID"/>
     <result property="catalogItemId" column="CATALOG_ITEM_ID"/>
     <result property="assetCode" column="ASSET_CODE"/>
   </resultMap>

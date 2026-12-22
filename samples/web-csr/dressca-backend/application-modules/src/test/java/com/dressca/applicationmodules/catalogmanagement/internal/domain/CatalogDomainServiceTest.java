@@ -11,6 +11,7 @@ import com.dressca.applicationmodules.catalogmanagement.internal.domain.reposito
 import com.dressca.applicationmodules.catalogmanagement.internal.domain.repository.CatalogCategoryRepository;
 import com.dressca.applicationmodules.catalogmanagement.internal.domain.repository.CatalogRepository;
 import java.math.BigDecimal;
+import java.time.OffsetDateTime;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -128,21 +129,16 @@ public class CatalogDomainServiceTest {
     String defaultProductCode = "C000000001";
     boolean defaultIsDeleted = false;
 
-    CatalogItem catalogItem = new CatalogItem(id, defaultName, defaultDescription, defaultPrice,
-        defaultProductCode, UUID.randomUUID(), UUID.randomUUID(), defaultIsDeleted);
-    // catalogItem.setId(id);
-    return catalogItem;
+    return CatalogItem.createCatalogItemForUpdate(id, defaultName, defaultDescription, defaultPrice,
+        defaultProductCode, UUID.randomUUID(), UUID.randomUUID(), defaultIsDeleted,
+        OffsetDateTime.now());
   }
 
   private CatalogBrand createCatalogBrand(UUID id) {
-    CatalogBrand catalogBrand = new CatalogBrand("Name");
-    catalogBrand.setId(id);
-    return catalogBrand;
+    return CatalogBrand.reconstruct(id, "Name");
   }
 
   private CatalogCategory createCatalogCategory(UUID id) {
-    CatalogCategory catalogCategory = new CatalogCategory("Name");
-    catalogCategory.setId(id);
-    return catalogCategory;
+    return CatalogCategory.reconstruct(id, "Name");
   }
 }

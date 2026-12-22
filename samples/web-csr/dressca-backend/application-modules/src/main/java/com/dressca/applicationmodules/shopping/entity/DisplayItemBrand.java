@@ -1,26 +1,23 @@
 package com.dressca.applicationmodules.shopping.entity;
 
 import java.util.UUID;
-import lombok.Data;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.NonNull;
+import lombok.ToString;
 
 /**
  * 陳列品ブランドのエンティティです。
+ * 参照専用のため、 DB からの復元でのみ生成します。
  */
-@Data
-@NoArgsConstructor
+@Getter
+@ToString
+@EqualsAndHashCode
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class DisplayItemBrand {
   private UUID id;
   @NonNull
   private String name;
-
-  /**
-   * 陳列品ブランド名を指定して、 {@link DisplayItemBrand} クラスのインスタンスを初期化します。
-   *
-   * @param name 陳列品ブランド名。
-   */
-  public DisplayItemBrand(@NonNull String name) {
-    this.name = name;
-  }
 }

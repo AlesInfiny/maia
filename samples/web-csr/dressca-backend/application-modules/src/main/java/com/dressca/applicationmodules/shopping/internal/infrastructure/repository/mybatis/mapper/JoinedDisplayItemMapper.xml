@@ -12,6 +12,7 @@
       CATALOG_ITEMS.CATALOG_CATEGORY_ID,
       CATALOG_ITEMS.CATALOG_BRAND_ID,
       CATALOG_ITEMS.IS_DELETED,
+      ASSETS.ID AS ASSET_ID,
       ASSETS.ASSET_CODE
     FROM DISPLAY_ITEMS
       INNER JOIN CATALOG_ITEMS ON (
@@ -31,10 +32,11 @@
     <result property="displayItemCategoryId" column="CATALOG_CATEGORY_ID"/>
     <result property="displayItemBrandId" column="CATALOG_BRAND_ID"/>
     <result property="isDeleted" column="IS_DELETED"/>
-    <collection property="assets" ofType="com.dressca.applicationmodules.shopping.entity.DisplayItemAsset" resultMap="displayAssetsResultMap"/>
+    <collection property="assets" ofType="com.dressca.applicationmodules.shopping.entity.DisplayItemAsset" resultMap="displayAssetsResultMap" notNullColumn="ASSET_ID"/>
   </resultMap>
 
   <resultMap id="displayAssetsResultMap" type="com.dressca.applicationmodules.shopping.entity.DisplayItemAsset">
+    <id property="id" column="ASSET_ID"/>
     <result property="displayItemId" column="DISPLAY_ITEM_ID"/>
     <result property="assetCode" column="ASSET_CODE"/>
   </resultMap>
