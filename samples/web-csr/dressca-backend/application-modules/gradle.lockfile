@@ -5,7 +5,7 @@
 biz.aQute.bnd:biz.aQute.bnd.annotation:7.1.0=compileClasspath,testCompileClasspath
 com.fasterxml.jackson.core:jackson-annotations:2.21=testCompileClasspath,testRuntimeClasspath
 com.fasterxml.uuid:java-uuid-generator:5.2.0=compileClasspath,productionRuntimeClasspath,runtimeClasspath,testCompileClasspath,testRuntimeClasspath
-com.github.javaparser:javaparser-core:3.28.2=mybatisTasks
+com.github.javaparser:javaparser-core:3.29.0=mybatisTasks
 com.github.spotbugs:spotbugs-annotations:4.10.5=compileClasspath,spotbugs,testCompileClasspath
 com.github.spotbugs:spotbugs:4.10.5=spotbugs
 com.github.stephenc.jcip:jcip-annotations:1.0-1=spotbugs
