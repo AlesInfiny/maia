@@ -19,6 +19,6 @@
   "dependencies": {
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
-    "sass": "^1.108.2"
+    "sass": "^2.1.0"
   }
 }
