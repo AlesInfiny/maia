@@ -4,7 +4,7 @@ description: CSR アプリケーションの サーバーサイドで動作す�
 ---
 
 # プロジェクトの共通設定 {#top}
-<!-- cSpell:ignore projectlombok Dspring findbugs -->
+<!-- cspell:ignore findbugs -->
 
 プロジェクト全体の設定として、ルートプロジェクト内で設定すべき内容について解説します。
 Spring Initializr で作成したルートディレクトリを Visual Studio Code 等で開いてください。
@@ -20,7 +20,7 @@ rootProject.name = 'xx-system' // ルートプロジェクトの名前
 include 'application-modules', 'web', 'batch', 'system-common' // サブプロジェクトの名前
 ```
 
-次に、ルートプロジェクトにある不要な記述を取り除きます。`build.gradle`から以下の項目を削除してください。
+次に、ルートプロジェクトにある不要な記述を取り除きます。`build.gradle` から以下の項目を削除してください。
 
 ```groovy title="{ルートプロジェクト}/build.gradle"  hl_lines="2-4 7-9 11-15 17-19 22-24 27-29"
 plugins {
@@ -251,7 +251,7 @@ Checkstyle を利用する場合、静的テストを実行する際のルール
 
 <!-- textlint-enable ja-technical-writing/sentence-length -->
 
-デフォルトの設定では、以下の階層にある checkstyle.xml ファイルをインプットファイルとして読みこみます。ダウンロードしたインプットファイルの名前を checkstyle.xml に変更した後、フォルダーを追加して適切な位置に配置してください。
+デフォルトの設定では、以下の階層にある checkstyle.xml ファイルをインプットファイルとして読み込みます。ダウンロードしたインプットファイルの名前を checkstyle.xml に変更した後、フォルダーを追加して適切な位置に配置してください。
 
 ![Checkstyle のデフォルトの読み込み構成](../../../../images/guidebooks/how-to-develop/csr/java/checkstyle-default-structure-light.png#only-light){ loading=lazy }
 ![Checkstyle のデフォルトの読み込み構成](../../../../images/guidebooks/how-to-develop/csr/java/checkstyle-default-structure-dark.png#only-dark){ loading=lazy }
@@ -465,7 +465,7 @@ Visual Studio Code を利用する場合、 [こちら :material-open-in-new:](h
 }
 ```
 
-!!! waring "フォーマッターと静的テストの競合"
+!!! warning "フォーマッターと静的テストの競合"
 
     フォーマットツールが自動的に整形したソースコードが静的テストのルールに違反することで、静的テスト側で警告が発生するかもしれません。
     また、フォーマッターと静的テストの設定が一致していても、各ツールの仕様によってフォーマットの基準が異なり、意図しない警告が発生する可能性もあります。

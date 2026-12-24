@@ -16,10 +16,10 @@ description: バッチアプリケーションのテスト方針を説明しま�
 1. 単体テスト (UT0)
 
     アプリケーション内のクラスやメソッドが、仕様通りに実装されているか確認するテストです。
-    バッチアプリケーションの単体テストについては、[バックエンドアプリケーションの単体テスト](../../client-side-rendering/test/backend-application/unit-test.md) の構成と違いはありません。
+    バッチアプリケーションの単体テストについては、[バックエンドアプリケーションの UT0](../../client-side-rendering/test/backend-application/unit-test.md) の構成と違いはありません。
     ただし、 Spring Batch の単体テスト用のライブラリとして [Spring Batch Test :material-open-in-new:](https://spring.pleiades.io/spring-batch/reference/){ target=_blank } が提供されています。
   
-    [バックエンドアプリケーションの単体テストで利用するツール](../../client-side-rendering/test/backend-application/unit-test.md#ut0-dynamic-testing-tools) と組み合わせて、バッチアプリケーションの単体テストを実装してください。
+    [バックエンドアプリケーションの UT0 で利用するツール](../../client-side-rendering/test/backend-application/unit-test.md#dynamic-testing-tools) と組み合わせて、バッチアプリケーションの単体テストを実装してください。
 
 1. [結合テスト (ITa)](./integration-test.md)
 

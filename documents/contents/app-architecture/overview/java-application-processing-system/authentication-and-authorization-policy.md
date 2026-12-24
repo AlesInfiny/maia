@@ -7,7 +7,7 @@ description: アプリケーションの形態によらず、 Java アプリケ�
 
 ## 認証とは {#about-authentication}
 
-認証とは、ユーザー名とパスワードのペアや生体情報、認証トークンなどを利用して、システムやネットワークにアクセスしようとしている主体の身元を確認するプロセスのこと指します。
+認証とは、ユーザー名とパスワードのペアや生体情報、認証トークンなどを利用して、システムやネットワークにアクセスしようとしている主体の身元を確認するプロセスのことを指します。
 認証が成功すると、システムは主体の真正性を認識し、次のステップに進むことができます。
 
 ## 認可とは {#about-authorization}
@@ -30,7 +30,7 @@ AlesInfiny Maia OSS Edition では、認証機能の実装を [OpenID Connect :m
 OpenID Connect は、 OAuth 2.0 に基づいた認証プロトコルであり、ユーザーの認証情報を安全にやり取りするための標準を提供します。
 
 <!-- textlint-disable ja-technical-writing/sentence-length -->
-認証機能の実装には、 [Azure AD B2C :material-open-in-new:](https://learn.microsoft.com/ja-jp/azure/active-directory-b2c/overview){ target=_blank } などのサードパーティ製の認証プロバイダーや、
+認証機能の実装には、 [Microsoft Entra External ID :material-open-in-new:](https://learn.microsoft.com/ja-jp/entra/external-id/customers/overview-customers-ciam){ target=_blank } などのサードパーティ製の認証プロバイダーや、
 Spring プロジェクトの１つである [Spring Security :material-open-in-new:](https://spring.io/projects/spring-security){ target=_blank } などが候補になります。
 <!-- textlint-enable ja-technical-writing/sentence-length -->
 

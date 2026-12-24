@@ -1,6 +1,0 @@
-# Gradle キャッシュ
-.gradle/
-
-# ビルド成果物
-build/
-bin/

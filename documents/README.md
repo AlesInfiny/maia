@@ -1,6 +1,6 @@
 <!-- textlint-disable @textlint-rule/require-header-id -->
 <!-- markdownlint-disable-file CMD001 -->
-<!-- cspell:ignore hoge -->
+<!-- cspell:ignore hoge pymdown Pygments -->
 # AlesInfiny Maia OSS Edition ドキュメントについて
 
 ## 本番環境
@@ -59,7 +59,6 @@ documents フォルダー配下のフォルダー、ファイルの配置は以�
 |               |                  | samples               |                                    |                     |                                                 |
 |               |                  | terms                 |                                    |                     |                                                 |
 |               | samples          |                       |                                    |                     | サンプルアプリケーション解説                    |
-|               |                  | azure-ad-b2c          |                                    |                     | Azure AD B2C を利用しているサンプルの解説       |
 |               |                  | downloads             |                                    |                     | サンプルアプリケーションコード置き場( zip 圧縮) |
 |               | stylesheets      |                       |                                    |                     | 既定のスタイルシートの上書き設定                |
 |               | index.md         |                       |                                    |                     | トップページ                                    |
@@ -205,7 +204,7 @@ AlesInfiny Maia のリポジトリ内のコードをドキュメントで参照�
 
 本ドキュメントのコードブロックで使用する言語名の例は以下の通りです。
 
-| Languages Name | Code Block Name |
+| Language Name  | Code Block Name |
 | -------------- | --------------- |
 | Bash           | shell           |
 | CSS            | css             |
@@ -336,9 +335,9 @@ description: クライアントサイドレンダリングを行う Web アプ�
 ※スペースを空けないと 1 単語とみなされ、同じ行に詰め込もうとして文章が途切れるので適宜スペースで区切ってください。
 
 - 例:
-    - `title: Azure AD B2C を利用したユーザー認証` の場合
+    - `title: Java アプリケーションの処理方式` の場合
       ![ソーシャルカード失敗例](readme-images/social-card-example-error.png)
-    - `title: Azure AD B2C を 利用した ユーザー認証` の場合
+    - `title: Java アプリケーションの 処理方式` の場合
       ![ソーシャルカード](readme-images/social-card-example.png)
 
 文字が途切れていないか等を適宜確認してください。
@@ -359,7 +358,7 @@ description: クライアントサイドレンダリングを行う Web アプ�
 \*.drawio ファイルは、 _materials/images フォルダーの配下に作成してください。
 画像ファイルは svg 形式または png 形式で出力し、出力した画像ファイルを contents/images フォルダーの配下に配置してください。
 
-スクリーンショットなど、元となる \*.drawio ファイルが存在しない場合は、 _materials/images フォルダーの配下にファイルを配置する必要ありません。
+スクリーンショットなど、元となる \*.drawio ファイルが存在しない場合は、 _materials/images フォルダーの配下にファイルを配置する必要はありません。
 
 _materials/images フォルダー、 contents/images フォルダーの配下は、画像を配置するマークダウンの置き場所にあわせてフォルダーを掘り、その中に各ファイルを配置してください。
 

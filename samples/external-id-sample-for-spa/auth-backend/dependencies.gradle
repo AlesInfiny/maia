@@ -1,16 +1,16 @@
 ext {
     // -- PLUGINS
-    springBootVersion = "4.1.2"
+    springBootVersion = "4.2.0"
     springDependencyManagementVersion = "1.1.7"
     springdocOpenapiGradlePluginVersion = "1.9.0"
-    spotbugsVersion = "6.5.13"
+    spotbugsVersion = "6.5.15"
 
     // -- DEPENDENCIES
-    springdocOpenapiVersion = "3.2.0"
+    springdocOpenapiVersion = "3.2.1"
 
     // -- GRADLE PLUGIN TOOLS
-    checkstyleToolVersion = "14.3.0"
-    jacocoToolVersion = "0.8.15"
+    checkstyleToolVersion = "14.5.0"
+    jacocoToolVersion = "0.8.16"
     spotbugsToolVersion = "4.10.5"
 
     supportDependencies = [

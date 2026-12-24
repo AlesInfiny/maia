@@ -1,5 +1,5 @@
 ---
-# cspell:ignore htmlmin inlinehilite materialx prebuild pymdownx superfences twemoji
+# cspell:ignore htmlmin inlinehilite pymdownx superfences twemoji
 site_name: AlesInfiny Maia OSS Edition
 site_url: https://maia.alesinfiny.org/
 docs_dir: contents
@@ -55,8 +55,10 @@ nav:
               - app-architecture/client-side-rendering/test/index.md
               - バックエンドアプリケーションのテスト:
                   - app-architecture/client-side-rendering/test/backend-application/index.md
-                  - 単体テスト ( UT0 ): app-architecture/client-side-rendering/test/backend-application/unit-test.md
-                  - 結合テスト ( ITa ): app-architecture/client-side-rendering/test/backend-application/integration-test.md
+                  - UT0: app-architecture/client-side-rendering/test/backend-application/unit-test.md
+                  - UT1（機能内結合テスト）: app-architecture/client-side-rendering/test/backend-application/feature-test.md
+              - フロントエンドアプリケーションのテスト:
+                  - app-architecture/client-side-rendering/test/frontend-application/index.md
       - サーバーサイドレンダリング編:
           - app-architecture/server-side-rendering/index.md
           - SSR アーキテクチャ概要: app-architecture/server-side-rendering/ssr-architecture-overview.md
@@ -83,7 +85,7 @@ nav:
               - app-architecture/batch-application/batch-application-consideration/index.md
               - バッチアプリケーションの起動に時間がかかる: app-architecture/batch-application/batch-application-consideration/reduced-startup-time.md
               - メタデータテーブルの必要性について: app-architecture/batch-application/batch-application-consideration/without-using-meta-data-table.md
-          - バッチアプリケーションのテスト戦略:
+          - バッチアプリケーションのテスト方針:
               - app-architecture/batch-application/batch-application-test-policy/index.md
               - 結合テスト: app-architecture/batch-application/batch-application-test-policy/integration-test.md
       - アプリケーションセキュリティ編:
@@ -116,6 +118,7 @@ nav:
                       - メッセージ管理機能の設定: guidebooks/how-to-develop/csr/java/sub-project-settings/message-management.md
                       - 集約例外ハンドラーの設定: guidebooks/how-to-develop/csr/java/sub-project-settings/exception-handling.md
                       - MyBatis Generator の設定: guidebooks/how-to-develop/csr/java/sub-project-settings/mybatis-generator-settings.md
+                  - E2E テストのバックエンド設定: guidebooks/how-to-develop/csr/java/e2e-test-backend-settings.md
               - Vue.js 編:
                   - guidebooks/how-to-develop/csr/vue-js/index.md
                   - 事前準備: guidebooks/how-to-develop/csr/vue-js/preparation.md
@@ -127,11 +130,12 @@ nav:
                   - 静的コード分析とフォーマット: guidebooks/how-to-develop/csr/vue-js/static-verification-and-format.md
                   - メッセージ管理機能の設定: guidebooks/how-to-develop/csr/vue-js/message-management.md
                   - 入力値検証: guidebooks/how-to-develop/csr/vue-js/input-validation.md
-                  - Open API 仕様書からのクライアントコード生成: guidebooks/how-to-develop/csr/vue-js/create-api-client-code.md
+                  - OpenAPI 仕様書からのクライアントコード生成: guidebooks/how-to-develop/csr/vue-js/create-api-client-code.md
                   - エラーハンドラーの設定: guidebooks/how-to-develop/csr/vue-js/error-handler-settings.md
                   - カスタムエラーの設定: guidebooks/how-to-develop/csr/vue-js/custom-error-settings.md
                   - イベントハンドリングの設定: guidebooks/how-to-develop/csr/vue-js/event-handling-settings.md
                   - モックモードの設定: guidebooks/how-to-develop/csr/vue-js/mock-mode-settings.md
+                  - E2E テストの設定: guidebooks/how-to-develop/csr/vue-js/e2e-test-settings.md
                   - CSS の設定と CSS フレームワークの適用: guidebooks/how-to-develop/csr/vue-js/css.md
               - ローカル開発環境の構築:
                   - guidebooks/how-to-develop/csr/local-environment/index.md
@@ -164,8 +168,6 @@ nav:
       - samples/index.md
       - CSR アプリケーション:
           - samples/dressca/index.md
-          - Azure Active Directory B2C を利用したユーザー認証:
-              - samples/dressca/azure-ad-b2c/index.md
           - Microsoft Entra External ID を利用したユーザー認証:
               - samples/dressca/external-id-sample-for-spa/index.md
               - MSAL.js で提供される秘密情報のキャッシュ保存先: samples/dressca/external-id-sample-for-spa/msal-consideration.md
@@ -290,3 +292,4 @@ plugins:
         font_family: Noto Sans JP
   - rss:
       enabled: !ENV [BUILD_DOCUMENTS, false]
+      image: https://maia.alesinfiny.org/assets/maia-logo.png

@@ -70,35 +70,6 @@ updates:
       - "gradle"
       - "dependencies"
 
-  # Azure AD B2C
-  - package-ecosystem: "npm"
-    directory: "/samples/azure-ad-b2c-sample/auth-frontend"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 40
-    commit-message:
-      prefix: "npm-auth-frontend"
-    labels:
-      - "target: Azure AD B2C Auth"
-      - "npm"
-      - "dependencies"
-
-  - package-ecosystem: "gradle"
-    directory: "/samples/azure-ad-b2c-sample/auth-backend"
-    schedule:
-      interval: "daily"
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 20
-    commit-message:
-      prefix: "gradle-auth-backend"
-    labels:
-      - "target: Azure AD B2C Auth"
-      - "gradle"
-      - "dependencies"
-
   # External ID for SPA
   - package-ecosystem: "npm"
     directory: "/samples/external-id-sample-for-spa/auth-frontend"

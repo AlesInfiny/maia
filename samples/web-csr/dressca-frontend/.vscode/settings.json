@@ -13,7 +13,7 @@
   "editor.formatOnType": true,
   "css.validate": false,
 
-  "stylelint.validate": ["postcss", "vue"],
+  "stylelint.validate": ["css", "postcss", "vue"],
 
   "editor.guides.bracketPairs": true,
   "editor.bracketPairColorization.enabled": true,

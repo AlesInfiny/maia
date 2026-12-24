@@ -28,9 +28,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
       - name: Use Node.js LTS
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: lts/*
+          check-latest: true
           # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
           cache: npm
 
@@ -48,6 +49,11 @@ jobs:
       - id: application-build
         name: アプリケーションのビルド
         run: npm run build-only:dev:admin >> /var/tmp/build-result.txt 2>&1
+
+      # Chromium の実行に必要なライブラリは GitHub ホストランナーに導入済みのため、--with-deps は付けません（付けると多言語フォントの apt 取得に数分かかることがあります）。
+      # テストはヘッドレスで実行するため、Chrome Headless Shell だけをインストールします。
+      - name: Vitest ブラウザーモードで使用するブラウザーのインストール
+        run: npm exec -w admin -- playwright install --only-shell chromium
 
       - id: run-unit-tests
         name: 単体テストの実行

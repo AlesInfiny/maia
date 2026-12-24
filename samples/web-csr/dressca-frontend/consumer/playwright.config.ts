@@ -13,13 +13,15 @@ const gradlew = process.platform === 'win32' ? 'gradlew.bat' : './gradlew'
 
 export default defineConfig({
   testDir: './e2e',
-  // consumer と admin のバックエンドは同一の H2 データベース（ localhost:9092 ）を
-  // 共有するため、テストを並列実行するとデータの競合が発生します。
+  // テストはすべて同じ H2 データベース（ localhost:9092 ）を読み書きするため、
+  // 並列実行すると、テスト同士が互いの結果に影響する可能性があります。
   fullyParallel: false,
   workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: 'html',
+  // CI 環境では GitHub Summary 出力用に JSON レポートを出力します。
+  // 環境変数 PLAYWRIGHT_JSON_OUTPUT_FILE を設定している場合、 outputFile より優先されます。
+  reporter: process.env.CI ? [['json', { outputFile: 'test-results.json' }], ['github']] : 'html',
   use: {
     baseURL: 'http://localhost:5173',
     locale: 'ja-JP',

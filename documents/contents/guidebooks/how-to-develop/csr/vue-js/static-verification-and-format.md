@@ -130,7 +130,7 @@ npm run lint
 [コーディング規約](../../../conventions/coding-conventions.md) に沿うように設定を追加・変更します。
 初期設定からの変更点をハイライトで示します。
 
-```typescript title="サンプルアプリケーションの eslint.config.ts" hl_lines="7-15 17-20 28-34 39 43 47 50-57 60-63 66 69-70 75 81 85-88"
+```typescript title="サンプルアプリケーションの eslint.config.ts" hl_lines="7-16 18-21 29-35 40 44 48 51-58 61-64 67 69-70 73-74 79 85 89-92"
 --8<-- "samples/web-csr/dressca-frontend/eslint.config.ts"
 ```
 
@@ -171,6 +171,7 @@ configureVueProject({
 ```
 
 src フォルダーが eslint.config.ts の直下ではなくなるので、ワークスペース配下を検索するようにパスを修正します。
+あわせて、 Playwright のルールはテストファイルだけでなく、ページオブジェクトなど e2e フォルダー配下の全てのファイルを対象とします。
 
 ```typescript hl_lines="3 7"
 {
@@ -179,7 +180,7 @@ src フォルダーが eslint.config.ts の直下ではなくなるので、ワ�
 },
 {
   ...pluginPlaywright.configs['flat/recommended'],
-  files: ['**/e2e/**/*.{spec,test}.{js,ts,jsx,tsx}'],
+  files: ['**/e2e/**/*.{js,ts,jsx,tsx}'],
 },
 ```
 
@@ -202,7 +203,7 @@ ESLint がルートプロジェクトの設定ファイルを自動的に認識�
 Vue ファイルに適用するルールを、 `flat/essential` から `flat/recommended` に変更します。
 
 ```typescript
-pluginVue.configs['flat/recommended'],
+...pluginVue.configs['flat/recommended'],
 ```
 
 TypeScript の型情報を使用するルールを使用するため、 `vueTsConfigs.recommended` を `vueTsConfigs.recommendedTypeChecked` に変更します。
@@ -255,7 +256,7 @@ ESLint は eslint.config.ts の先頭から設定の内容をマージするの�
 ```typescript
 {
   name: 'app/additional-rules',
-  files: ['**/*.{ts,mts,tsx,vue}'],
+  files: ['**/*.{vue,ts,mts,tsx}'],
   rules: {
     'no-console': 'warn',
     'no-alert': 'warn',
@@ -384,7 +385,7 @@ npm run lint
 
 ## Stylelint {#stylelint}
 
-CSS ファイルおよび、 Vue ファイルの`<template>`ブロック、`<style>`ブロックに記述する CSS に対して静的解析をするため、 StyleLint を導入します。
+CSS ファイルおよび、 Vue ファイルの `<template>` ブロック、`<style>` ブロックに記述する CSS に対して静的解析をするため、 Stylelint を導入します。
 [ブランクプロジェクトの作成](./create-vuejs-blank-project.md) 時には追加されないため、手動でインストールする必要があります。
 
 ### Stylelint のインストール {#install-stylelint}
@@ -394,17 +395,25 @@ CSS ファイルおよび、 Vue ファイルの`<template>`ブロック、`<sty
 ```shell linenums="0"
 npm install -D stylelint \
   stylelint-config-standard \
-  stylelint-config-recommended-vue
+  stylelint-config-recommended-vue \
+  stylelint-config-recommended \
+  stylelint-config-html \
+  postcss-html
 ```
 
 Stylelint および、標準の設定や vue ファイルで使用する設定等をインストールします。
+stylelint-config-recommended 、 stylelint-config-html 、 postcss-html は、 stylelint-config-recommended-vue のピア依存関係です。
+バージョンを各ワークスペースの package.json で管理するため、明示的にインストールします。
 サンプルアプリケーションでは以下をインストールしています。
 
-| パッケージ名                     | 使用目的                               |
-| -------------------------------- | -------------------------------------- |
-| stylelint                        | cssファイルの構文検証                  |
-| stylelint-config-standard        | Stylelint の標準設定                   |
-| stylelint-config-recommended-vue | Stylelint の .vue ファイル向け推奨設定 |
+| パッケージ名                     | 使用目的                                                                  |
+| -------------------------------- | ------------------------------------------------------------------------- |
+| stylelint                        | cssファイルの構文検証                                                     |
+| stylelint-config-standard        | Stylelint の標準設定                                                      |
+| stylelint-config-recommended-vue | Stylelint の .vue ファイル向け推奨設定                                    |
+| stylelint-config-recommended     | stylelint-config-recommended-vue が継承する Stylelint の推奨設定          |
+| stylelint-config-html            | stylelint-config-recommended-vue が継承する HTML 形式のファイル向けの設定 |
+| postcss-html                     | .vue ファイルの `<style>` ブロックを Stylelint で解析するための構文       |
 
 ### Stylelint の設定 {#settings-stylelint}
 
@@ -417,7 +426,6 @@ export default {
   overrides: [
     {
       files: ['**/*.vue'],
-      /** Vue ファイルの <style> ブロック内を Lint するための設定です。*/
       customSyntax: 'postcss-html',
     },
   ],

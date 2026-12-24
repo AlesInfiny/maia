@@ -34,7 +34,6 @@ function setupPinia() {
 
 describe('useAuthentication_signOut', () => {
   beforeEach(() => {
-    vi.clearAllMocks()
     sessionStorage.clear()
     setupPinia()
   })

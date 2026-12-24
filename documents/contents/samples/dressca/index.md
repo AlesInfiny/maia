@@ -53,7 +53,7 @@ Dressca は、 Spring Framework / Spring Boot を用いて構築されたバッ�
         `npm ci` の途中でエラーや脆弱性情報以外の警告が出た場合、インストールに失敗している可能性があります。
         その場合は、「dressca\\dressca-frontend\\node_modules」、
         「dressca\\dressca-frontend\\consumer\\node_modules」、
-        「dressca\\dressca-frontend\\admin\\node_modules」ディレクトリをそれぞれ削除し、再度 `npm ci` を実行してください。
+        「dressca\\dressca-frontend\\admin\\node_modules」フォルダーをそれぞれ削除し、再度 `npm ci` を実行してください。
 
 1. VS Code で「dressca\\dressca-backend」フォルダーを開き、必要な拡張機能をインストールします。
 「拡張機能」メニューから 「拡張機能のフィルター」>「推奨」>「ワークスペース推奨事項」にある拡張機能を全てインストールします。

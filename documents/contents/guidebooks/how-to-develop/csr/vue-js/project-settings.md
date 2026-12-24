@@ -40,11 +40,16 @@ TypeScript で作成されたファイルは、 `tsconfig.json` の設定値を�
 
 Project Reference 機能については [Project References :material-open-in-new:](https://www.typescriptlang.org/docs/handbook/project-references.html){ target=_blank } を参照してください。
 
-なお、 `tsconfig.app.json` `tsconfig.node.json` には npm パッケージで提供されている `tsconfig` を継承するように設定されているため、継承元の設定値が存在します。
+なお、 `tsconfig.app.json` と `tsconfig.node.json` には npm パッケージで提供されている `tsconfig` を継承するように設定されているため、継承元の設定値が存在します。
 `extends` に定義されている継承元ファイルを参照して実際の設定値を確認できます。
 
 ![tsconfigの継承関係](../../../../images/guidebooks/how-to-develop/csr/vue-js/vue-tsconfig-light.png#only-light){ loading=lazy }
 ![tsconfigの継承関係](../../../../images/guidebooks/how-to-develop/csr/vue-js/vue-tsconfig-dark.png#only-dark){ loading=lazy }
+
+!!! note "create-vue との差分"
+
+    create-vue v3.24.0 が生成する tsconfig は `@tsconfig/node24` を継承します。
+    本ガイドでは Node.js v26 系に合わせて `@tsconfig/node26` に変更し、 `@types/node` も v26 系に更新しています。
 
 ### tsconfig の設定値の解説 {#tsconfig}
 
@@ -62,16 +67,19 @@ Project Reference 機能については [Project References :material-open-in-ne
     mock フォルダーと配下のファイルは、[モックモードの設定 - Mock Service Worker の設定](./mock-mode-settings.md#msw-settings) で作成します。
     vitest.setup.ts は、 Vitest での自動テスト実行前後の共通処理を定義するファイルです。
 
-    ```json title="サンプルアプリケーション の tsconfig.app.json" hl_lines="3"
+    vitest.browser.setup.ts は、 Vitest ブラウザーモードでの自動テスト実行前の共通処理を定義するファイルです。
+
+    ```json title="サンプルアプリケーション の tsconfig.app.json" hl_lines="3-10"
     --8<-- "samples/web-csr/dressca-frontend/consumer/tsconfig.app.json"
     ```
 
 ??? example "tsconfig.node.json の設定例"
 
+    `extends` キーの継承元を `@tsconfig/node26` に変更しています。
     E2E テストには Playwright を使用するので、 `include` キーから cypress.config.\* を削除しています。
     また、 eslint.config.\* は [静的コード分析とフォーマット](./static-verification-and-format.md#mono-repo-config) の手順でルートプロジェクトに移動するため、 `include` キーから削除しています。
 
-    ```json title="サンプルアプリケーション の tsconfig.node.json" hl_lines="3"
+    ```json title="サンプルアプリケーション の tsconfig.node.json" hl_lines="2-3"
     --8<-- "samples/web-csr/dressca-frontend/consumer/tsconfig.node.json"
     ```
 
@@ -160,7 +168,7 @@ npm run type-check
 ### ビルドの実行 {#build-execution}
 
 ワークスペース直下で以下のコマンドを実行し、ビルドが実行できることを確認してください。
-dist フォルダーの配下に html ファイル、 css ファイル、 Javascript ファイル一式が生成されます。
+dist フォルダーの配下に html ファイル、 css ファイル、 JavaScript ファイル一式が生成されます。
 
 ```shell linenums="0"
 npm run build
@@ -195,8 +203,8 @@ npm run build
     ??? example "条件付き設定の実装例"
         設定例では prod モードでビルド[^3]した際に、 Mock Service Worker のワーカースクリプトを削除するプラグインを読み込んでいます。
 
-        ```typescript title="サンプルアプリケーションの vite.config.ts (抜粋)" hl_lines="6"
-        --8<-- "samples/web-csr/dressca-frontend/consumer/vite.config.ts:32:37"
+        ```typescript title="サンプルアプリケーションの vite.config.ts (抜粋)" hl_lines="7"
+        --8<-- "samples/web-csr/dressca-frontend/consumer/vite.config.ts:32:38"
         ```
 
     なお、条件付き設定のために関数を export する際は `vitest.config.ts` の実装も変更が必要です。
