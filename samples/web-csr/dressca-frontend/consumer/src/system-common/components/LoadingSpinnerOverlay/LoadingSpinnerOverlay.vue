@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { VNode } from 'vue'
+
 /**
  * 画面全体を覆うオーバーレイを含むローディングスピナーコンポーネントです。
  * スピナーを表示する親コンポーネントで任意のスピナーアニメーションや画像を指定することで、スピナーをカスタマイズできます。
@@ -12,7 +14,7 @@ defineSlots<{
   /**
    * 任意のスピナーアニメーションや画像を指定してください。
    */
-  spinner?: HTMLElement
+  spinner?: () => VNode[]
 }>()
 </script>
 
