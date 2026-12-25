@@ -140,7 +140,7 @@ describe('設定の割り当て', () => {
 
   for (const [filePath, configName] of assignments) {
     test(`${filePath} には ${configName ?? '参照方向のルールが適用されない'}`, async () => {
-      const actual = ((await eslint.calculateConfigForFile(filePath)) as Linter.Config).rules ?? {}
+      const actual = (await eslint.calculateConfigForFile(filePath))?.rules ?? {}
       if (configName === null) {
         assert.equal(actual[restrictedImportsRule], undefined)
         assert.equal(actual[restrictedSyntaxRule], undefined)
@@ -345,12 +345,12 @@ describe('eslint.config.ts', () => {
       `${workspace}/src/system-common/services/x.ts`,
     ]) {
       test(`${filePath} に参照方向のルールが適用される`, async () => {
-        const expected = (await eslint.calculateConfigForFile(filePath)) as Linter.Config
-        const actual = (await projectEslint.calculateConfigForFile(filePath)) as Linter.Config
+        const expected = await eslint.calculateConfigForFile(filePath)
+        const actual = await projectEslint.calculateConfigForFile(filePath)
         for (const ruleId of [restrictedImportsRule, restrictedSyntaxRule]) {
-          assert.ok(expected.rules?.[ruleId], `${filePath} に ${ruleId} の期待値がありません。`)
+          assert.ok(expected?.rules?.[ruleId], `${filePath} に ${ruleId} の期待値がありません。`)
           assert.deepEqual(
-            actual.rules?.[ruleId],
+            actual?.rules?.[ruleId],
             expected.rules[ruleId],
             `${filePath} の ${ruleId} の設定が eslint.project-rules.ts と一致しません。`,
           )
