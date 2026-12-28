@@ -10,7 +10,7 @@ ext {
     mybatisSpringBootStarterVersion = "4.1.0"
     mybatisSpringBootStarterTestVersion = "4.1.0"
     javaUuidGeneratorVersion = "5.2.0"
-    javaParserCoreVersion = "3.28.2"
+    javaParserCoreVersion = "3.29.0"
     springdocOpenapiVersion = "3.2.1"
 
     // -- GRADLE PLUGIN TOOLS
