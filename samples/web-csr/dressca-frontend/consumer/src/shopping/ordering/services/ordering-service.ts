@@ -1,5 +1,6 @@
 import type { GetOrderByIdResponse, PostOrderRequest } from '@/system-common/generated/api-client'
 import { ordersApi } from '@/system-common/api-client'
+import { UnknownError } from '@/system-common/error-handler/custom-error'
 
 /**
  * 注文を新規作成します。
@@ -10,6 +11,7 @@ import { ordersApi } from '@/system-common/api-client'
  * @param shikuchoson - 市区町村
  * @param azanaAndOthers - 番地・建物名などその他住所
  * @returns 成功した注文の注文 ID
+ * @throws {UnknownError} 注文作成 API が返した Location ヘッダーから注文 ID を取得できない場合
  * @example
  * const orderId = await postOrder(
  *   '山田 太郎',
@@ -35,8 +37,40 @@ export async function postOrder(
     azanaAndOthers,
   }
   const postOrderResponse = await ordersApi().postOrder(postOrderInput)
-  const url = new URL(postOrderResponse.headers.location)
-  return url.pathname.split('/').pop() ?? ''
+  return extractOrderId(postOrderResponse.headers.location)
+}
+
+/**
+ * 注文作成 API が返した Location ヘッダーから注文 ID を取り出します。
+ * Location ヘッダーが `…/orders/{注文 ID}` の形式でない場合は、
+ * 不正な注文 ID のまま後続の処理が進まないよう、ヘッダーの値を含めた例外を送出します。
+ * @param location - Location ヘッダーの値
+ * @returns 注文 ID
+ * @throws {UnknownError} Location ヘッダーが存在しない、 URL として解釈できない、または注文 ID を含まない場合
+ */
+function extractOrderId(location: unknown): string {
+  if (typeof location !== 'string' || location.trim() === '') {
+    throw new UnknownError(
+      `注文作成 API のレスポンスに Location ヘッダーが含まれていません。 Location: ${String(location)}`,
+    )
+  }
+  let url: URL
+  try {
+    // 相対 URL が返された場合も解釈できるよう、アプリケーションのオリジンを基準にします。
+    url = new URL(location, window.location.origin)
+  } catch (error) {
+    throw new UnknownError(
+      `注文作成 API が返した Location ヘッダーを URL として解釈できません。 Location: ${location}`,
+      error instanceof Error ? error : undefined,
+    )
+  }
+  const orderId = /\/orders\/([^/]+)$/.exec(url.pathname)?.[1]
+  if (orderId === undefined) {
+    throw new UnknownError(
+      `注文作成 API が返した Location ヘッダーから注文 ID を取得できません。 Location: ${location}`,
+    )
+  }
+  return orderId
 }
 
 /**
